@@ -1,4 +1,4 @@
-package com.example.fooddeliveryappfrontend
+package com.example.fooddeliveryappfrontend.screens
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             FoodDeliveryAppFrontendTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = "Aymen",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -42,6 +42,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     FoodDeliveryAppFrontendTheme {
-        Greeting("Android")
+        Greeting("Aymen")
     }
 }
