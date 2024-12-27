@@ -1,4 +1,4 @@
-package com.example.fooddeliveryappfrontend.screens
+package com.example.fooddeliveryappfrontend
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

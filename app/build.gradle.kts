@@ -48,7 +48,7 @@ android {
         compose = true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.1"
+        kotlinCompilerExtensionVersion = "1.5.14"
     }
     packaging {
         resources {
@@ -97,7 +97,7 @@ dependencies {
    // implementation ("androidx.navigation:navigation-ui-ktx:$nav_version")
 
     //loading button
-    implementation ("br.com.simplepass:loading-button-android:2.2.0")
+    //implementation ("br.com.simplepass:loading-button-android:2.2.0")
 
     //Glide
     implementation ("com.github.bumptech.glide:glide:4.13.0")
@@ -106,10 +106,10 @@ dependencies {
     implementation ("de.hdodenhof:circleimageview:3.1.0")
 
     //viewpager2 indicatior
-    implementation ("io.github.vejei.viewpagerindicator:viewpagerindicator:1.0.0-alpha.1")
+   // implementation ("io.github.vejei.viewpagerindicator:viewpagerindicator:1.0.0-alpha.1")
 
     //stepView
-    implementation ("com.shuhart.stepview:stepview:1.5.1")
+    //implementation ("com.shuhart.stepview:stepview:1.5.1")
 
     //Android Ktx
     implementation ("androidx.navigation:navigation-fragment-ktx:2.4.2")
