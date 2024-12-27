@@ -94,10 +94,6 @@ dependencies {
 
 
 
-   // implementation ("androidx.navigation:navigation-ui-ktx:$nav_version")
-
-    //loading button
-    //implementation ("br.com.simplepass:loading-button-android:2.2.0")
 
     //Glide
     implementation ("com.github.bumptech.glide:glide:4.13.0")
@@ -105,11 +101,6 @@ dependencies {
     //circular image
     implementation ("de.hdodenhof:circleimageview:3.1.0")
 
-    //viewpager2 indicatior
-   // implementation ("io.github.vejei.viewpagerindicator:viewpagerindicator:1.0.0-alpha.1")
-
-    //stepView
-    //implementation ("com.shuhart.stepview:stepview:1.5.1")
 
     //Android Ktx
     implementation ("androidx.navigation:navigation-fragment-ktx:2.4.2")
@@ -117,10 +108,28 @@ dependencies {
     //Dagger hilt
     implementation("com.google.dagger:hilt-android:2.51.1")
     kapt("com.google.dagger:hilt-android-compiler:2.51.1")
+    // Hilt for Jetpack Compose
+    implementation ("androidx.hilt:hilt-navigation-compose:1.0.0")
+
+    // if missing:
+    implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.0-alpha01")
 
     //Firebase
     implementation ("com.google.firebase:firebase-auth:21.0.6")
 
     //Coroutines with firebase
     implementation ("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.5.1")
+
+
+    //viewpager2 indicatior
+    // implementation ("io.github.vejei.viewpagerindicator:viewpagerindicator:1.0.0-alpha.1")
+
+    //stepView
+    //implementation ("com.shuhart.stepview:stepview:1.5.1")
+
+    // implementation ("androidx.navigation:navigation-ui-ktx:$nav_version")
+
+    //loading button
+    //implementation ("br.com.simplepass:loading-button-android:2.2.0")
+
 }
