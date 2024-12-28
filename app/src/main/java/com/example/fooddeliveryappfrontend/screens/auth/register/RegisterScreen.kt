@@ -74,8 +74,13 @@ fun RegisterScreen(navController: NavController, viewModel: RegisterViewModel ) 
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            onClick = { viewModel.register(name, email, password) },
-            modifier = Modifier.fillMaxWidth()
+            onClick = {
+                if (viewModel.validateInput(name, email, password)) {
+                    viewModel.register(name, email, password)
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = !registerState.isLoading // Disable button while loading
         ) { Text("Register") }
 
         if (registerState.isLoading) {
@@ -85,7 +90,7 @@ fun RegisterScreen(navController: NavController, viewModel: RegisterViewModel ) 
 }
 
 
-@Composable
+/*@Composable
 fun RegisterScreenForTesting(navController: NavController) {
     // Manually provide the StaticUserRepository
     val userRepository = StaticUserRepository()
@@ -93,6 +98,6 @@ fun RegisterScreenForTesting(navController: NavController) {
 
     // Pass the ViewModel to your RegisterScreen composable
     RegisterScreen(navController = navController, viewModel = registerViewModel)
-}
+}*/
 
 

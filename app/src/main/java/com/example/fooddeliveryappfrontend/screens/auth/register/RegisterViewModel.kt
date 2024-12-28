@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.flowOf
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.fooddeliveryappfrontend.data.network.ApiService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,39 +14,56 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class RegisterViewModel @Inject constructor(
-    private val userRepository: UserRepository
-) : ViewModel() {
-    // MutableStateFlow to hold the UI state
+class RegisterViewModel @Inject constructor(private val apiService: ApiService) : ViewModel() {
     private val _registerState = MutableStateFlow(RegisterState())
     val registerState = _registerState.asStateFlow()
 
-    /**
-     * Function to register a user with the given name, email, and password.
-     * Updates the state based on success or failure of the operation.
-     */
     fun register(name: String, email: String, password: String) {
-        // Launching a coroutine in the ViewModel scope
         viewModelScope.launch {
-            // Update the UI state to indicate loading
-            _registerState.value = _registerState.value.copy(isLoading = true)
+            try {
+                _registerState.value = _registerState.value.copy(isLoading = true)
 
-            // Creating a User object
-            val user = User(name = name, email = email)
+                val user = User(name = name, email = email)
 
-            // Attempt to register the user via the repository
-            userRepository.registerUser(email, password, user)
-                .onSuccess {
-                    // Update the UI state to indicate success
+                val response = apiService.register(user)
+                if (response.isSuccessful) {
                     _registerState.value = RegisterState(isSuccess = true)
+                } else {
+                    _registerState.value =
+                        RegisterState(
+                            error = response.errorBody()?.string() ?: "Registration failed"
+                        )
                 }
-                .onFailure { error ->
-                    // Update the UI state to indicate failure with an error message
-                    _registerState.value = RegisterState(error = error.message)
-                }
+            } catch (e: Exception) {
+                _registerState.value = RegisterState(error = e.message)
+            }
         }
     }
+
+    fun validateInput(name: String, email: String, password: String): Boolean {
+        var isValid = true
+        val currentState = _registerState.value
+
+        if (name.isBlank()) {
+            _registerState.value = currentState.copy(nameError = "Name is required")
+            isValid = false
+        }
+
+        if (!email.matches(Regex("[a-zA-Z0-9._-]+@[a-z]+\\.+[a-z]+"))) {
+            _registerState.value = currentState.copy(emailError = "Invalid email format")
+            isValid = false
+        }
+
+        if (password.length < 6) {
+            _registerState.value =
+                currentState.copy(passwordError = "Password must be at least 6 characters")
+            isValid = false
+        }
+
+        return isValid
+    }
 }
+
 
 /**
  * A data class representing the state of the registration screen.

@@ -10,4 +10,7 @@ data class User(
     val profilePictureUrl: String = "",
     val addresses: List<Address> = emptyList(),
     val favoriteRestaurants: List<String> = emptyList()
-)
+){
+    constructor(): this("","","","","", listOf(),listOf())
+}
+
