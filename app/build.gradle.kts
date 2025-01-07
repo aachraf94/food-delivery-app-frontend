@@ -3,8 +3,6 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.android)
     kotlin("plugin.serialization") version "2.0.21"
     id ("kotlin-parcelize")
-    id("kotlin-kapt")
-    id("com.google.dagger.hilt.android")
     id("com.google.gms.google-services") version "4.4.1"
 
 
@@ -105,11 +103,6 @@ dependencies {
     //Android Ktx
     implementation ("androidx.navigation:navigation-fragment-ktx:2.4.2")
 
-    //Dagger hilt
-    implementation("com.google.dagger:hilt-android:2.51.1")
-    kapt("com.google.dagger:hilt-android-compiler:2.51.1")
-    // Hilt for Jetpack Compose
-    implementation ("androidx.hilt:hilt-navigation-compose:1.0.0")
 
     // if missing:
     implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.0-alpha01")
@@ -120,16 +113,5 @@ dependencies {
     //Coroutines with firebase
     implementation ("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.5.1")
 
-
-    //viewpager2 indicatior
-    // implementation ("io.github.vejei.viewpagerindicator:viewpagerindicator:1.0.0-alpha.1")
-
-    //stepView
-    //implementation ("com.shuhart.stepview:stepview:1.5.1")
-
-    // implementation ("androidx.navigation:navigation-ui-ktx:$nav_version")
-
-    //loading button
-    //implementation ("br.com.simplepass:loading-button-android:2.2.0")
 
 }
