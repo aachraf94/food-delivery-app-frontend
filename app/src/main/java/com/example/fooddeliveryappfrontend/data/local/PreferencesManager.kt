@@ -1,21 +1,52 @@
-package com.example.fooddeliveryappfrontend.data.local
-
-import android.content.Context
-import javax.inject.Inject
-
-// SharedPreferencesManager.kt
-class SharedPreferencesManager @Inject constructor(
-    private val context: Context
-) {
-    private val prefs = context.getSharedPreferences("FoodDeliveryPrefs", Context.MODE_PRIVATE)
-
-    fun saveAuthToken(token: String) {
-        prefs.edit().putString("auth_token", token).apply()
-    }
-
-    fun getAuthToken(): String? = prefs.getString("auth_token", null)
-
-    fun clearAuthToken() {
-        prefs.edit().remove("auth_token").apply()
-    }
-}
+//package com.example.fooddeliveryappfrontend.data.local
+//
+//// SharedPreferencesManager.kt
+//class SharedPreferencesManager @Inject constructor(
+//    private val context: Context
+//) {
+//    private val prefs = context.getSharedPreferences("FoodDeliveryPrefs", Context.MODE_PRIVATE)
+//    private val gson = Gson()
+//
+//    companion object {
+//        private const val KEY_AUTH_TOKEN = "auth_token"
+//        private const val KEY_USER_INFO = "user_info"
+//        private const val KEY_LAST_LOGIN = "last_login"
+//    }
+//
+//    fun saveAuthToken(token: String) {
+//        prefs.edit()
+//            .putString(KEY_AUTH_TOKEN, token)
+//            .putLong(KEY_LAST_LOGIN, System.currentTimeMillis())
+//            .apply()
+//    }
+//
+//    fun getAuthToken(): String? = prefs.getString(KEY_AUTH_TOKEN, null)
+//
+//    fun saveUserInfo(user: User) {
+//        val userJson = gson.toJson(user)
+//        prefs.edit().putString(KEY_USER_INFO, userJson).apply()
+//    }
+//
+//    fun getUserInfo(): User? {
+//        val userJson = prefs.getString(KEY_USER_INFO, null)
+//        return userJson?.let {
+//            try {
+//                gson.fromJson(it, User::class.java)
+//            } catch (e: JsonSyntaxException) {
+//                null
+//            }
+//        }
+//    }
+//
+//    fun clearUserData() {
+//        prefs.edit()
+//            .remove(KEY_AUTH_TOKEN)
+//            .remove(KEY_USER_INFO)
+//            .remove(KEY_LAST_LOGIN)
+//            .apply()
+//    }
+//
+//    fun isLoggedIn(): Boolean {
+//        return getAuthToken() != null
+//    }
+//}

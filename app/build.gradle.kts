@@ -89,6 +89,11 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(kotlin("script-runtime"))
+    implementation ("androidx.compose.ui:ui:1.5.1") // Jetpack Compose UI
+    implementation ("androidx.compose.material:material:1.5.1") // Jetpack Compose Material Design
+    implementation ("androidx.compose.ui:ui-tooling-preview:1.5.1") // For UI preview support
+    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2") // Lifecycle support
+    implementation ("androidx.activity:activity-compose:1.7.2") // Activity support for Compose
 
 
 

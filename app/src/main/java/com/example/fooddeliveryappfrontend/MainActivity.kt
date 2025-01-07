@@ -7,17 +7,16 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.example.fooddeliveryappfrontend.ui.theme.FoodDeliveryAppFrontendTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.NavType
-import androidx.navigation.navArgument
 import com.example.fooddeliveryappfrontend.ui.navigation.Screen
 import com.example.fooddeliveryappfrontend.ui.screens.auth.LoginScreen
 import com.example.fooddeliveryappfrontend.ui.screens.auth.RegisterScreen
+import com.example.fooddeliveryappfrontend.ui.screens.home.HomeScreen
+import com.example.fooddeliveryappfrontend.ui.theme.FoodDeliveryAppFrontendTheme
 
 
 class MainActivity : ComponentActivity() {
@@ -43,11 +42,11 @@ class MainActivity : ComponentActivity() {
                             }
                             /*composable(Screen.ForgotPassword.route) {
                                 ForgotPasswordScreen(navController = navController)
-                            }
+                            }*/
                             composable(Screen.Home.route) {
                                 HomeScreen(navController = navController)
                             }
-                            composable(
+                            /*composable(
                                 route = Screen.RestaurantDetail.route,
                                 arguments = listOf(navArgument("restaurantId") { type = NavType.StringType })
                             ) { backStackEntry ->

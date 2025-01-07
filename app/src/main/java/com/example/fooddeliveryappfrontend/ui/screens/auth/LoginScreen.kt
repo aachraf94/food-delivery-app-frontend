@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -19,7 +20,46 @@ fun LoginScreen(
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var isLoading by remember { mutableStateOf(false) }
+    var isLoading by remember { mutableStateOf(false)}
+    var errorMessage by remember { mutableStateOf<String?>(null)
+    }
+
+    // Coroutine scope for API calls
+    val scope = rememberCoroutineScope()
+    // Context for showing Toast messages
+    val context = LocalContext.current
+
+    // Validation functions
+    fun validateEmail(): Boolean {
+        val emailPattern = "[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+        return when {
+            email.isEmpty() -> {
+                errorMessage = "Email cannot be empty"
+                false
+            }
+            !email.matches(emailPattern.toRegex()) -> {
+                errorMessage = "Invalid email format"
+                false
+            }
+            else -> true
+        }
+    }
+
+
+    fun validatePassword(): Boolean {
+        return when {
+            password.isEmpty() -> {
+                errorMessage = "Password cannot be empty"
+                false
+            }
+            password.length < 8 -> {
+                errorMessage = "Password must be at least 8 characters"
+                false
+            }
+            else -> true
+        }
+    }
+
 
     Column(
         modifier = modifier
@@ -54,6 +94,16 @@ fun LoginScreen(
                 .padding(bottom = 24.dp),
             singleLine = true
         )
+
+        errorMessage?.let {
+            Text(
+                text = it,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(vertical = 8.dp)
+            )
+        }
+
 
         Button(
             onClick = {

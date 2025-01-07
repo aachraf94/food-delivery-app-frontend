@@ -25,3 +25,42 @@
 //
 //    val apiService: ApiService = retrofit.create(ApiService::class.java)
 //}
+
+
+
+//object RetrofitClient {
+//    private const val BASE_URL = "YOUR_API_BASE_URL"
+//    private var authToken: String? = null
+//
+//    fun updateAuthToken(token: String) {
+//        authToken = token
+//    }
+//
+//    private val okHttpClient = OkHttpClient.Builder()
+//        .addInterceptor { chain ->
+//            val originalRequest = chain.request()
+//            val requestBuilder = originalRequest.newBuilder()
+//                .header("Content-Type", "application/json")
+//
+//            // Add auth token if available
+//            authToken?.let {
+//                requestBuilder.header("Authorization", "Bearer $it")
+//            }
+//
+//            chain.proceed(requestBuilder.build())
+//        }
+//        .authenticator { _, response ->
+//            // Handle 401 responses here
+//            // Could trigger a token refresh if implemented
+//            null
+//        }
+//        .build()
+//
+//    private val retrofit = Retrofit.Builder()
+//        .baseUrl(BASE_URL)
+//        .client(okHttpClient)
+//        .addConverterFactory(GsonConverterFactory.create())
+//        .build()
+//
+//    val apiService: ApiService = retrofit.create(ApiService::class.java)
+//}
