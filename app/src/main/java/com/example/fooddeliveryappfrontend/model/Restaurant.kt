@@ -1,4 +1,4 @@
-package com.example.fooddeliveryappfrontend.data.model
+package com.example.fooddeliveryappfrontend.model
 
 import android.view.MenuItem
 

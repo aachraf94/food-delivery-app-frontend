@@ -4,8 +4,6 @@ plugins {
     kotlin("plugin.serialization") version "2.0.21"
     id ("kotlin-parcelize")
     id("kotlin-kapt")
-    id("com.google.dagger.hilt.android")
-    id("androidx.navigation.safeargs")
     id("com.google.gms.google-services") version "4.4.1"
 
 
@@ -68,14 +66,6 @@ dependencies {
     implementation("androidx.navigation:navigation-fragment:$nav_version")
     implementation("androidx.navigation:navigation-ui:$nav_version")
 
-    // Retrofit
-    implementation ("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
-
-    // OkHttp
-    implementation ("com.squareup.okhttp3:okhttp:4.11.0")
-    implementation ("com.squareup.okhttp3:logging-interceptor:4.11.0")
-
     // Feature module support for Fragments
     implementation("androidx.navigation:navigation-dynamic-features-fragment:$nav_version")
 
@@ -99,12 +89,14 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
-    implementation ("androidx.navigation:navigation-compose:2.8.5")
-
     implementation(kotlin("script-runtime"))
 
 
 
+    // implementation ("androidx.navigation:navigation-ui-ktx:$nav_version")
+
+    //loading button
+    //implementation ("br.com.simplepass:loading-button-android:2.2.0")
 
     //Glide
     implementation ("com.github.bumptech.glide:glide:4.13.0")
@@ -112,35 +104,19 @@ dependencies {
     //circular image
     implementation ("de.hdodenhof:circleimageview:3.1.0")
 
-
-    //Android Ktx
-    implementation ("androidx.navigation:navigation-fragment-ktx:2.4.2")
-
-    //Dagger hilt
-    implementation("com.google.dagger:hilt-android:2.51.1")
-    kapt("com.google.dagger:hilt-android-compiler:2.51.1")
-    // Hilt for Jetpack Compose
-    implementation ("androidx.hilt:hilt-navigation-compose:1.0.0")
-
-    // if missing:
-    implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.0-alpha01")
-
-    //Firebase
-    implementation ("com.google.firebase:firebase-auth:21.0.6")
-
-    //Coroutines with firebase
-    implementation ("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.5.1")
-
-
     //viewpager2 indicatior
     // implementation ("io.github.vejei.viewpagerindicator:viewpagerindicator:1.0.0-alpha.1")
 
     //stepView
     //implementation ("com.shuhart.stepview:stepview:1.5.1")
 
-    // implementation ("androidx.navigation:navigation-ui-ktx:$nav_version")
+    //Android Ktx
+    implementation ("androidx.navigation:navigation-fragment-ktx:2.4.2")
 
-    //loading button
-    //implementation ("br.com.simplepass:loading-button-android:2.2.0")
 
+    //Firebase
+    implementation ("com.google.firebase:firebase-auth:21.0.6")
+
+    //Coroutines with firebase
+    implementation ("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.5.1")
 }

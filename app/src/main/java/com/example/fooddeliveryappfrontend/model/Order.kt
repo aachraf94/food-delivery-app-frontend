@@ -1,4 +1,4 @@
-package com.example.fooddeliveryappfrontend.data.model
+package com.example.fooddeliveryappfrontend.model
 
 import android.location.Address
 import java.util.Date

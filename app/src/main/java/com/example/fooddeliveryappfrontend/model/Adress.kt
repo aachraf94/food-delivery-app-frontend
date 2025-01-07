@@ -1,4 +1,4 @@
-package com.example.fooddeliveryappfrontend.data.model
+package com.example.fooddeliveryappfrontend.model
 
 data class Adress(
     val id: String = "",
