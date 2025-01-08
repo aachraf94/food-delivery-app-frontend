@@ -27,30 +27,9 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
+import com.example.fooddeliveryappfrontend.model.CuisineType
+import com.example.fooddeliveryappfrontend.model.MenuItem
 
-
-// Data classes for UI state
-data class Restaurant(
-    val id: String,
-    val name: String,
-    val cuisineType: String,
-    val menuItems: List<MenuItem>,
-    val viewAllRoute: String
-)
-
-data class MenuItem(
-    val id: String,
-    val name: String,
-    val price: Double,
-    val imageUrl: String,
-    val rating: Double,
-    val isFavorite: Boolean = false
-)
-
-data class CuisineType(
-    val id: String,
-    val name: String
-)
 
 @Composable
 fun CuisineChip(
@@ -220,41 +199,6 @@ fun HomeScreen(
 
     //var selectedCuisine by remember { mutableStateOf("0") } // Default to "All"
 
-    /*val restaurants = remember {
-        listOf(
-            Restaurant(
-                "1",
-                "Sparta Food",
-                "Algerian",
-                listOf(
-                    MenuItem("1", "Couscous", 12.99, "/api/placeholder/200/200"),
-                    MenuItem("2", "Rechta", 10.99, "/api/placeholder/200/200"),
-                    // Add more menu items
-                )
-            ),
-            Restaurant(
-                "1",
-                "Sparta Food",
-                "Algerian",
-                listOf(
-                    MenuItem("1", "Couscous", 12.99, "/api/placeholder/200/200"),
-                    MenuItem("2", "Rechta", 10.99, "/api/placeholder/200/200"),
-                    // Add more menu items
-                )
-            ),
-            Restaurant(
-                "1",
-                "Sparta Food",
-                "Algerian",
-                listOf(
-                    MenuItem("1", "Couscous", 12.99, "/api/placeholder/200/200"),
-                    MenuItem("2", "Rechta", 10.99, "/api/placeholder/200/200"),
-                    // Add more menu items
-                )
-            ),
-
-        )
-    }*/
 
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -351,13 +295,6 @@ fun HomeScreen(
                             isSelected = selectedCuisine == cuisine.id,
                             onSelect = { selectedCuisine = cuisine.id }
                         )
-//                        FilterChip(
-//                            selected = selectedCuisine == cuisine.id,
-//                            onClick = {
-//                                selectedCuisine = if (selectedCuisine == cuisine.id) null else cuisine.id
-//                            },
-//                            label = { Text(cuisine.name) }
-//                        )
                     }
                 }
 
@@ -374,7 +311,7 @@ fun HomeScreen(
                                 MenuItem("1", "Mega pizza", 1000.0, "", 4.5),
                                 MenuItem("2", "Tacos", 500.0, "", 4.5)
                             ),
-                            onViewAll = { /* Handle view all */ }
+                            onViewAll = { navController.navigate("restaurant/1")}
                         )
                     }
 

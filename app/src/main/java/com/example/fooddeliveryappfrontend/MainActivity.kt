@@ -29,7 +29,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import com.example.fooddeliveryappfrontend.ui.screens.profile.ProfileScreen
+import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
@@ -87,7 +90,7 @@ class MainActivity : ComponentActivity() {
                                 ProfileScreen(navController = navController)
                             }
 
-                           /* // Other screens
+                            // Other screens
                             composable(
                                 route = Screen.RestaurantDetail.route,
                                 arguments = listOf(
@@ -95,12 +98,12 @@ class MainActivity : ComponentActivity() {
                                 )
                             ) { backStackEntry ->
                                 val restaurantId = backStackEntry.arguments?.getString("restaurantId")
-                                RestaurantDetailScreen(
+                                MenuScreen(
                                     restaurantId = restaurantId ?: "",
                                     navController = navController
                                 )
                             }
-                            composable(Screen.Cart.route) {
+                           /* composable(Screen.Cart.route) {
                                 CartScreen(navController = navController)
                             }
                             composable(Screen.OrderConfirmation.route) {
