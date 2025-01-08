@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.fooddeliveryappfrontend.R
 import com.example.fooddeliveryappfrontend.ui.navigation.Screen
+import com.example.fooddeliveryappfrontend.ui.theme.CustomYellow
 
 @Composable
 fun LoginScreen(
@@ -117,17 +118,22 @@ fun LoginScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
-            enabled = !isLoading
+            enabled = !isLoading,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = CustomYellow, // Updated line
+            )
         ) {
             if (isLoading) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(24.dp),
-                    color = MaterialTheme.colorScheme.onPrimary
+                    color = MaterialTheme.colorScheme.onPrimary,
                 )
             } else {
                 Text("Login")
             }
         }
+
+
 
         TextButton(
             onClick = { navController.navigate(Screen.ForgotPassword.route) },

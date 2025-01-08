@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.fooddeliveryappfrontend.ui.screens.profile.ProfileScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
@@ -81,12 +82,12 @@ class MainActivity : ComponentActivity() {
                             }
                             /*composable(Screen.Favorites.route) {
                                 FavoritesScreen(navController = navController)
-                            }
+                            } */
                             composable(Screen.Profile.route) {
                                 ProfileScreen(navController = navController)
                             }
 
-                            // Other screens
+                           /* // Other screens
                             composable(
                                 route = Screen.RestaurantDetail.route,
                                 arguments = listOf(
