@@ -31,38 +31,6 @@ fun LoginScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     val scaffoldState = rememberScaffoldState()
     val coroutineScope = rememberCoroutineScope()
-    // Context for showing Toast messages
-
-    // Validation functions
-//    fun validateEmail(): Boolean {
-//        val emailPattern = "[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
-//        return when {
-//            email.isEmpty() -> {
-//                errorMessage = "Email cannot be empty"
-//                false
-//            }
-//            !email.matches(emailPattern.toRegex()) -> {
-//                errorMessage = "Invalid email format"
-//                false
-//            }
-//            else -> true
-//        }
-//    }
-//
-//
-//    fun validatePassword(): Boolean {
-//        return when {
-//            password.isEmpty() -> {
-//                errorMessage = "Password cannot be empty"
-//                false
-//            }
-//            password.length < 8 -> {
-//                errorMessage = "Password must be at least 8 characters"
-//                false
-//            }
-//            else -> true
-//        }
-//    }
 
     LaunchedEffect(Unit) {
         Log.d("LoginScreen", "Screen Composed")
