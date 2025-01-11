@@ -47,7 +47,7 @@ data class MenuCategory(
 )
 
 
-@Composable
+/*@Composable
 fun MenuScreen(
     navController: NavController,
     restaurantId: String
@@ -298,7 +298,7 @@ fun EnhancedMenuItemCard(
             }
         }
     }
-}
+}*/
 
 //@OptIn(ExperimentalMaterial3Api::class)
 //@Composable

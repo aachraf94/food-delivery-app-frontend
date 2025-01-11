@@ -1,47 +1,58 @@
 package com.example.fooddeliveryappfrontend.model
 
 import android.location.Address
+import java.time.LocalDateTime
 import java.util.Date
 
 data class Order(
-    val id: String = "",
-    val userId: String = "",
-    val restaurantId: String = "",
-    val items: List<OrderItem> = emptyList(),
-    val status: OrderStatus = OrderStatus.PENDING,
-    val subtotal: Double = 0.0,
-    val deliveryFee: Double = 0.0,
-    val tax: Double = 0.0,
-    val total: Double = 0.0,
-//    val deliveryAddress: Address = Address(),
-    val paymentMethod: PaymentMethod = PaymentMethod.CASH,
-    val notes: String = "",
-    val createdAt: Date = Date(),
-    val estimatedDeliveryTime: Date? = null,
-    val deliveryPersonId: String? = null
+    val id: Int,
+    val userId: Int,
+    val user: User,
+    val restaurantId: Int,
+    val restaurant: Restaurant,
+    val status: OrderStatus,
+    val totalPrice: Double,
+    val deliveryAddress: String,
+    val orderItems: List<OrderItem>,
+    val createdAt: LocalDateTime,
+    val updatedAt: LocalDateTime,
+    val paymentId: Int?,
+    val payment: Payment?,
+    val deliveryPersonId: Int?,
+    val deliveryPerson: DeliveryPerson?,
+    val deliveryNotes: String?,
+    val estimatedDeliveryTime: LocalDateTime?,
+    val actualDeliveryTime: LocalDateTime?
 )
 
 enum class OrderStatus {
-    PENDING,
-    CONFIRMED,
-    PREPARING,
-    READY_FOR_PICKUP,
+    PLACED,
+    BEING_PREPARED,
+    PICKED_UP,
     ON_THE_WAY,
-    DELIVERED,
-    CANCELLED
+    DELIVERED
 }
 
 enum class PaymentMethod {
-    CASH,
     CREDIT_CARD,
-    DEBIT_CARD,
+    CASH_ON_DELIVERY,
     ONLINE_PAYMENT
 }
 
+
+enum class PaymentStatus {
+    PENDING,
+    COMPLETED,
+    FAILED,
+    REFUNDED
+}
+
 data class OrderItem(
-    val menuItemId: String = "",
-    val quantity: Int = 1,
-    val customizations: List<String> = emptyList(),
-    val notes: String = "",
-    val price: Double = 0.0
+    val id: Int,
+    val orderId: Int,
+    val foodId: Int,
+    val quantity: Int,
+    val addons: String?,
+    val order: Order,
+    val food: Food
 )

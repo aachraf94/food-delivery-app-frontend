@@ -35,7 +35,7 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.example.fooddeliveryappfrontend.ui.MainActivityScreen
 import com.example.fooddeliveryappfrontend.ui.screens.profile.ProfileScreen
-import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
+//import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
 import com.example.fooddeliveryappfrontend.viewModels.LoginViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)

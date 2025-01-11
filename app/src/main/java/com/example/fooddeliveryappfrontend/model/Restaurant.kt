@@ -2,20 +2,23 @@ package com.example.fooddeliveryappfrontend.model
 
 import android.view.MenuItem
 
-// Data classes for UI state
+
 data class Restaurant(
-    val id: String,
+    val id: Int,
     val name: String,
-    val cuisineType: String,
-    val menuItems: List<com.example.fooddeliveryappfrontend.model.MenuItem>,
-    val deliveryFee: Double,
-    val deliveryTime: String,
+    val photo: String,
+    val address: String,
+    val mapLocation: String?,
+    val contactInfo: String?,
+    val cuisineTypes: List<Cuisine>,
     val openingHours: String,
-    val closingHours: String,
-    val rating: Double,
-    val imageUrl: String,
-    val viewAllRoute: String,
-    val adress: String
+    val deliveryTime: Int,
+    val deliveryFees: Double,
+    val rating: Double = 0.0,
+    val reviewCount: Int = 0,
+    val menuItems: List<Category>,
+    val reviews: List<Review>,
+    val orders: List<Order>
 )
 
 

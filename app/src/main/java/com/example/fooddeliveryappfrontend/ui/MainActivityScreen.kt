@@ -21,7 +21,6 @@ import com.example.fooddeliveryappfrontend.ui.screens.auth.LoginScreen
 import com.example.fooddeliveryappfrontend.ui.screens.auth.RegisterScreen
 import com.example.fooddeliveryappfrontend.ui.screens.home.HomeScreen
 import com.example.fooddeliveryappfrontend.ui.screens.profile.ProfileScreen
-import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
 import com.example.fooddeliveryappfrontend.viewModels.LoginViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -80,18 +79,15 @@ Scaffold(
         }
 
         // Other screens
-        composable(
+        /*composable(
             route = Screen.RestaurantDetail.route,
             arguments = listOf(
                 navArgument("restaurantId") { type = NavType.StringType }
             )
         ) { backStackEntry ->
             val restaurantId = backStackEntry.arguments?.getString("restaurantId")
-            MenuScreen(
-                restaurantId = restaurantId ?: "",
-                navController = navController
             )
-        }
+        } */
         /* composable(Screen.Cart.route) {
              CartScreen(navController = navController)
          }

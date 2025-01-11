@@ -10,3 +10,4 @@ data class MenuItem(
     val description : String? = null ,
     val isFavorite: Boolean = false
 )
+
