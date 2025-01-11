@@ -28,11 +28,15 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import com.example.fooddeliveryappfrontend.ui.MainActivityScreen
 import com.example.fooddeliveryappfrontend.ui.screens.profile.ProfileScreen
 import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
+import com.example.fooddeliveryappfrontend.viewModels.LoginViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
@@ -41,78 +45,20 @@ class MainActivity : ComponentActivity() {
         setContent {
             FoodDeliveryAppFrontendTheme {
                 val navController = rememberNavController()
+                val context = LocalContext.current
+                MainActivityScreen(navController = navController, context = context )
 
                 // Check if current screen should show bottom navigation
-                val currentBackStackEntry by navController.currentBackStackEntryAsState()
-                val shouldShowBottomBar = remember(currentBackStackEntry?.destination?.route) {
-                    currentBackStackEntry?.destination?.route in setOf(
-                        Screen.Home.route,
-                        Screen.Favorites.route,
-                        Screen.Profile.route
-                    )
-                }
+//                val currentBackStackEntry by navController.currentBackStackEntryAsState()
+//                val shouldShowBottomBar = remember(currentBackStackEntry?.destination?.route) {
+//                    currentBackStackEntry?.destination?.route in setOf(
+//                        Screen.Home.route,
+//                        Screen.Favorites.route,
+//                        Screen.Profile.route
+//                    )
+//                }
 
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    Scaffold(
-                        bottomBar = {
-                            if (shouldShowBottomBar) {
-                                FoodDeliveryBottomNavigation(navController)
-                            }
-                        }
-                    ) { paddingValues ->
-                        NavHost(
-                            navController = navController,
-                            startDestination = Screen.Login.route,
-                            modifier = Modifier.padding(paddingValues)
-                        ) {
-                            // Auth flows
-                            composable(Screen.Login.route) {
-                                LoginScreen(navController = navController)
-                            }
-                            composable(Screen.Register.route) {
-                                RegisterScreen(navController = navController)
-                            }
-                            /*composable(Screen.ForgotPassword.route) {
-                                ForgotPasswordScreen(navController = navController)
-                            }*/
 
-                            // Main flows (with bottom navigation)
-                            composable(Screen.Home.route) {
-                                HomeScreen(navController = navController)
-                            }
-                            /*composable(Screen.Favorites.route) {
-                                FavoritesScreen(navController = navController)
-                            } */
-                            composable(Screen.Profile.route) {
-                                ProfileScreen(navController = navController)
-                            }
-
-                            // Other screens
-                            composable(
-                                route = Screen.RestaurantDetail.route,
-                                arguments = listOf(
-                                    navArgument("restaurantId") { type = NavType.StringType }
-                                )
-                            ) { backStackEntry ->
-                                val restaurantId = backStackEntry.arguments?.getString("restaurantId")
-                                MenuScreen(
-                                    restaurantId = restaurantId ?: "",
-                                    navController = navController
-                                )
-                            }
-                           /* composable(Screen.Cart.route) {
-                                CartScreen(navController = navController)
-                            }
-                            composable(Screen.OrderConfirmation.route) {
-                                OrderConfirmationScreen(navController = navController)
-                            }*/
-                        }
-                    }
-                }
-            }
         }
     }
 }
@@ -186,55 +132,9 @@ fun FoodDeliveryBottomNavigation(navController: NavHostController) {
         )
     }
 }
+}
 
 
-//class MainActivity : ComponentActivity() {
-//    @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-//    override fun onCreate(savedInstanceState: Bundle?) {
-//        super.onCreate(savedInstanceState)
-//        enableEdgeToEdge()
-//        setContent {
-//            FoodDeliveryAppFrontendTheme {
-//                Scaffold(modifier = Modifier.fillMaxSize()) {
-//                    Surface(color = MaterialTheme.colorScheme.background) {
-//                        val navController = rememberNavController()
-//
-//                        NavHost(
-//                            navController = navController,
-//                            startDestination = Screen.Login.route
-//                        ) {
-//                            composable(Screen.Login.route) {
-//                                LoginScreen(navController = navController)
-//                            }
-//                            composable(Screen.Register.route) {
-//                                RegisterScreen(navController = navController)
-//                            }
-//                            /*composable(Screen.ForgotPassword.route) {
-//                                ForgotPasswordScreen(navController = navController)
-//                            }*/
-//                            composable(Screen.Home.route) {
-//                                HomeScreen(navController = navController)
-//                            }
-//                            /*composable(
-//                                route = Screen.RestaurantDetail.route,
-//                                arguments = listOf(navArgument("restaurantId") { type = NavType.StringType })
-//                            ) { backStackEntry ->
-//                                val restaurantId = backStackEntry.arguments?.getString("restaurantId")
-//                                RestaurantDetailScreen(
-//                                    restaurantId = restaurantId ?: "",
-//                                    navController = navController
-//                                )
-//                            }
-//                            composable(Screen.Cart.route) {
-//                                CartScreen(navController = navController)
-//                            }
-//                            composable(Screen.OrderConfirmation.route) {
-//                                OrderConfirmationScreen(navController = navController)
-//                            }*/
-//                        }
-//                    }
-//                }
-//            }
-//        }
-//    }
-//}
+
+
+

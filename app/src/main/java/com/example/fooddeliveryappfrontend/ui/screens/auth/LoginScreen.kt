@@ -1,6 +1,8 @@
 package com.example.fooddeliveryappfrontend.ui.screens.auth
 
+import android.util.Log
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.rememberScaffoldState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -13,53 +15,60 @@ import androidx.navigation.NavController
 import com.example.fooddeliveryappfrontend.R
 import com.example.fooddeliveryappfrontend.ui.navigation.Screen
 import com.example.fooddeliveryappfrontend.ui.theme.CustomYellow
+import com.example.fooddeliveryappfrontend.viewModels.LoginViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(
     navController: NavController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: LoginViewModel
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(false)}
-    var errorMessage by remember { mutableStateOf<String?>(null)
-    }
-
-    // Coroutine scope for API calls
-    val scope = rememberCoroutineScope()
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+    val scaffoldState = rememberScaffoldState()
+    val coroutineScope = rememberCoroutineScope()
     // Context for showing Toast messages
-    val context = LocalContext.current
 
     // Validation functions
-    fun validateEmail(): Boolean {
-        val emailPattern = "[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
-        return when {
-            email.isEmpty() -> {
-                errorMessage = "Email cannot be empty"
-                false
-            }
-            !email.matches(emailPattern.toRegex()) -> {
-                errorMessage = "Invalid email format"
-                false
-            }
-            else -> true
-        }
-    }
+//    fun validateEmail(): Boolean {
+//        val emailPattern = "[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+//        return when {
+//            email.isEmpty() -> {
+//                errorMessage = "Email cannot be empty"
+//                false
+//            }
+//            !email.matches(emailPattern.toRegex()) -> {
+//                errorMessage = "Invalid email format"
+//                false
+//            }
+//            else -> true
+//        }
+//    }
+//
+//
+//    fun validatePassword(): Boolean {
+//        return when {
+//            password.isEmpty() -> {
+//                errorMessage = "Password cannot be empty"
+//                false
+//            }
+//            password.length < 8 -> {
+//                errorMessage = "Password must be at least 8 characters"
+//                false
+//            }
+//            else -> true
+//        }
+//    }
 
-
-    fun validatePassword(): Boolean {
-        return when {
-            password.isEmpty() -> {
-                errorMessage = "Password cannot be empty"
-                false
-            }
-            password.length < 8 -> {
-                errorMessage = "Password must be at least 8 characters"
-                false
-            }
-            else -> true
-        }
-    }
+    LaunchedEffect(Unit) {
+        Log.d("LoginScreen", "Screen Composed")
+       // Clear any existing token when login screen is shown
+       viewModel.clearToken()
+   }
 
 
     Column(
@@ -108,11 +117,32 @@ fun LoginScreen(
 
         Button(
             onClick = {
-                isLoading = true
-                // TODO: Implement login logic
-                // For now, navigate to home screen
-                navController.navigate(Screen.Home.route) {
-                    popUpTo(Screen.Login.route) { inclusive = true }
+                coroutineScope.launch {
+                    try {
+                        isLoading = true
+                        errorMessage = null
+
+                        if (email.isBlank() || password.isBlank()) {
+                           errorMessage = "Email and password cannot be empty"
+                           return@launch
+                        }
+
+                        val loginSuccess = viewModel.login(email, password)
+                        Log.d("LoginScreen", "Login attempt result: $loginSuccess")
+
+                        if (loginSuccess) {
+                            navController.navigate(Screen.Home.route) {
+                                popUpTo(Screen.Login.route) { inclusive = true }
+                            }
+                        } else {
+                            errorMessage = "Login failed. Please check your credentials."
+                        }
+                    } catch (e: Exception) {
+                        Log.e("LoginScreen", "Login error", e)
+                        errorMessage = "An error occurred: ${e.message}"
+                    } finally {
+                        isLoading = false
+                    }
                 }
             },
             modifier = Modifier

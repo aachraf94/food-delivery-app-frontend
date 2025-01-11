@@ -100,6 +100,10 @@ dependencies {
     implementation ("androidx.compose.material3:material3:1.3.1")
     implementation ("androidx.compose.ui:ui-tooling-preview:1.7.6")
     implementation ("androidx.compose.foundation:foundation:1.7.6")
+    implementation ("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation ("com.squareup.okhttp3:logging-interceptor:4.10.0")
+    implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 
 
 

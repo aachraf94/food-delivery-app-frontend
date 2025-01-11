@@ -1,4 +1,26 @@
-//package com.example.fooddeliveryappfrontend.data.local
+package com.example.fooddeliveryappfrontend.data.local
+
+import android.content.Context
+import android.content.SharedPreferences
+
+class PreferencesHelper(context: Context) {
+    private val prefs: SharedPreferences = context.getSharedPreferences("food_delivery_prefs", Context.MODE_PRIVATE)
+
+    fun saveToken(token: String) {
+        prefs.edit().putString("JWT_TOKEN", token).apply()
+    }
+
+    fun getToken(): String? {
+        return prefs.getString("JWT_TOKEN", null)
+    }
+
+    fun clearToken() {
+        prefs.edit().remove("JWT_TOKEN").apply()
+    }
+}
+
+
+
 //
 //// SharedPreferencesManager.kt
 //class SharedPreferencesManager @Inject constructor(

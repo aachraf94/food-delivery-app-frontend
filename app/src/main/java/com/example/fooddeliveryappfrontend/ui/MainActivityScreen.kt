@@ -1,0 +1,103 @@
+package com.example.fooddeliveryappfrontend.ui
+
+import android.content.Context
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.fooddeliveryappfrontend.ui.navigation.Screen
+import com.example.fooddeliveryappfrontend.ui.screens.auth.LoginScreen
+import com.example.fooddeliveryappfrontend.ui.screens.auth.RegisterScreen
+import com.example.fooddeliveryappfrontend.ui.screens.home.HomeScreen
+import com.example.fooddeliveryappfrontend.ui.screens.profile.ProfileScreen
+import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
+import com.example.fooddeliveryappfrontend.viewModels.LoginViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+
+
+@Composable
+fun MainActivityScreen( navController: NavHostController, context: Context) {
+    val loginViewModel: LoginViewModel = viewModel()
+    remember {
+        loginViewModel.init(context)
+        true // Return true to avoid re-executing this block
+    }
+
+    // Initialize ViewModel with context
+    LaunchedEffect(Unit) {
+        if (loginViewModel.isLoggedIn()) {
+            navController.navigate(Screen.Home.route) {
+                popUpTo(Screen.Login.route) { inclusive = true }
+            }
+        }
+    }
+
+
+Scaffold(
+//bottomBar = {
+//    if (shouldShowBottomBar) {
+//        FoodDeliveryBottomNavigation(navController)
+//    }
+//}
+) { paddingValues ->
+    NavHost(
+        navController = navController,
+        startDestination = Screen.Login.route,
+        modifier = Modifier.padding(paddingValues)
+    ) {
+        // Auth flows
+        composable(Screen.Login.route) {
+            LoginScreen(navController = navController, viewModel = loginViewModel)
+        }
+        composable(Screen.Register.route) {
+            RegisterScreen(navController = navController)
+        }
+        /*composable(Screen.ForgotPassword.route) {
+            ForgotPasswordScreen(navController = navController)
+        }*/
+
+        // Main flows (with bottom navigation)
+        composable(Screen.Home.route) {
+            HomeScreen(navController = navController)
+        }
+        /*composable(Screen.Favorites.route) {
+            FavoritesScreen(navController = navController)
+        } */
+        composable(Screen.Profile.route) {
+            ProfileScreen(navController = navController)
+        }
+
+        // Other screens
+        composable(
+            route = Screen.RestaurantDetail.route,
+            arguments = listOf(
+                navArgument("restaurantId") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val restaurantId = backStackEntry.arguments?.getString("restaurantId")
+            MenuScreen(
+                restaurantId = restaurantId ?: "",
+                navController = navController
+            )
+        }
+        /* composable(Screen.Cart.route) {
+             CartScreen(navController = navController)
+         }
+         composable(Screen.OrderConfirmation.route) {
+             OrderConfirmationScreen(navController = navController)
+         }*/
+    }
+}
+}
