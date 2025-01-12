@@ -1,11 +1,7 @@
 package com.example.fooddeliveryappfrontend.model
 
-// Generated Kotlin Data Classes for the Prisma Schema
 
 import java.time.LocalDateTime
-
-
-
 
 
 data class User(

@@ -15,6 +15,7 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Headers
 import retrofit2.http.POST
+import retrofit2.http.Path
 import java.time.LocalDateTime
 
 data class LoginRequest(val email: String, val password: String)
@@ -59,4 +60,12 @@ interface RestaurantsApi {
     suspend fun getRestaurants(
         @Header("Authorization") token: String
     ): Response<RestaurantResponse>
+
+//    @GET("restaurants/{id}")
+//    suspend fun getRestaurantById(
+//        @Header("Authorization") token: String,
+//        @Path("id") restaurantId: Int
+//    ): Response<ApiResponse<Restaurant>>
 }
+
+

@@ -65,4 +65,19 @@ class RestaurantViewModel() : ViewModel() {
             }
         }
     }
+
+
+    private val _selectedRestaurant = MutableStateFlow<Restaurant?>(null)
+    val selectedRestaurant: StateFlow<Restaurant?> = _selectedRestaurant.asStateFlow()
+
+    // Simplified selectRestaurant function
+    fun selectRestaurant(restaurantId: Int) {
+        viewModelScope.launch {
+            _selectedRestaurant.value = _restaurants.value.find { it.id == restaurantId }
+            if (_selectedRestaurant.value == null) {
+                _error.value = "Restaurant not found"
+            }
+        }
+    }
+
 }

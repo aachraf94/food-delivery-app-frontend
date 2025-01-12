@@ -43,17 +43,6 @@ fun HomeScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
 
-    // Sample data
-//    val cuisineTypes = remember {
-//        listOf(
-//            Cuisine("0", "All"),
-//            Cuisine("1", "Algerian Cuisine"),
-//            Cuisine("2", "Tacos")
-//        )
-//    }
-
-    //var selectedCuisine by remember { mutableStateOf("0") } // Default to "All"
-
 
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -152,7 +141,6 @@ fun HomeScreen(
                     }
                 }
 
-
                 LaunchedEffect(Unit) {
                     viewModel.init(context = context)
                     viewModel.fetchRestaurants()
@@ -188,8 +176,8 @@ fun HomeScreen(
                                                     id = food.id.toString(),
                                                     name = food.name,
                                                     price = food.price,
-                                                    rating = 0.0f, // You might want to add this to your Food model
-                                                    isFavorite = false // You might want to track this separately
+                                                    rating = 0.0f,
+                                                    isFavorite = false
                                                 )
                                             }
                                         },
@@ -203,35 +191,6 @@ fun HomeScreen(
                     }
                 }
 
-//                // Restaurant Sections
-//                LazyColumn(
-//                    modifier = Modifier.fillMaxSize(),
-//                    contentPadding = PaddingValues(vertical = 16.dp)
-//                ) {
-//                    // Street Tacos Restaurants Section
-//                    item {
-//                        RestaurantSection(
-//                            title = "Street Tacos Restaurants",
-//                            items = listOf(
-//                                MenuItem("1", "Mega pizza", 1000.0, "", 4.5),
-//                                MenuItem("2", "Tacos", 500.0, "", 4.5)
-//                            ),
-//                            onViewAll = { navController.navigate("restaurant/1")}
-//                        )
-//                    }
-//
-//                    // Sparta Fastfood Section
-//                    item {
-//                        RestaurantSection(
-//                            title = "Sparta Fastfood",
-//                            items = listOf(
-//                                MenuItem("3", "Mega pizza", 1000.0, "", 4.5),
-//                                MenuItem("4", "Tacos", 500.0, "", 4.5)
-//                            ),
-//                            onViewAll = { /* Handle view all */ }
-//                        )
-//                    }
-//                }
             }
         }
 

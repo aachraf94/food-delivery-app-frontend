@@ -20,6 +20,9 @@ import com.example.fooddeliveryappfrontend.ui.screens.profile.ProfileScreen
 import com.example.fooddeliveryappfrontend.viewModels.LoginViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
 
 import com.example.fooddeliveryappfrontend.viewModels.RestaurantViewModel
 
@@ -27,7 +30,7 @@ import com.example.fooddeliveryappfrontend.viewModels.RestaurantViewModel
 @Composable
 fun MainActivityScreen( navController: NavHostController, context: Context) {
     val loginViewModel: LoginViewModel = viewModel()
-    val restaurantViewModelViewModel: RestaurantViewModel = viewModel()
+    val restaurantViewModel: RestaurantViewModel = viewModel()
     remember {
         loginViewModel.init(context)
         true // Return true to avoid re-executing this block
@@ -68,13 +71,25 @@ fun MainActivityScreen( navController: NavHostController, context: Context) {
 
             // Main flows (with bottom navigation)
             composable(Screen.Home.route) {
-                HomeScreen(navController = navController, viewModel = restaurantViewModelViewModel, context = context)
+                HomeScreen(navController = navController, viewModel = restaurantViewModel, context = context)
             }
             /*composable(Screen.Favorites.route) {
                 FavoritesScreen(navController = navController)
             } */
             composable(Screen.Profile.route) {
                 ProfileScreen(navController = navController)
+            }
+
+            composable(
+                route = "restaurant/{restaurantId}",
+                arguments = listOf(navArgument("restaurantId") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val restaurantId = backStackEntry.arguments?.getString("restaurantId") ?: return@composable
+                MenuScreen(
+                    navController = navController,
+                    viewModel = restaurantViewModel,
+                    restaurantId = restaurantId
+                )
             }
 
             // Other screens
