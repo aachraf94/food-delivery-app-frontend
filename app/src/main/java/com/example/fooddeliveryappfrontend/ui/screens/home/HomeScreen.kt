@@ -1,6 +1,7 @@
 package com.example.fooddeliveryappfrontend.ui.screens.home
 
-import androidx.compose.foundation.BorderStroke
+
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Scaffold
@@ -15,187 +16,41 @@ import androidx.navigation.NavController
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.ui.graphics.Color
-//import coil.compose.AsyncImage
 import androidx.compose.ui.Alignment
 import com.example.fooddeliveryappfrontend.ui.navigation.Screen
 import kotlinx.coroutines.launch
-import androidx.compose.material3.Surface
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.style.TextOverflow
-import com.example.fooddeliveryappfrontend.model.CuisineType
+import com.example.fooddeliveryappfrontend.model.Cuisine
 import com.example.fooddeliveryappfrontend.model.MenuItem
-
-
-@Composable
-fun CuisineChip(
-    cuisine: CuisineType,
-    isSelected: Boolean,
-    onSelect: () -> Unit
-) {
-    Surface(
-        modifier = Modifier.height(36.dp),
-        shape = RoundedCornerShape(18.dp),
-        color = if (isSelected) Color(0xFFFF4B4B) else MaterialTheme.colorScheme.surface,
-        border = if (!isSelected) BorderStroke(1.dp, Color.LightGray) else null,
-        onClick = onSelect
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-
-            Text(
-                text = cuisine.name,
-                color = if (isSelected) Color.White else Color.Black,
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-    }
-}
-
-
-@Composable
-fun RestaurantSection(
-    title: String,
-    items: List<MenuItem>,
-    onViewAll: () -> Unit
-) {
-    Column(modifier = Modifier.padding(vertical = 8.dp)) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge
-            )
-            TextButton(onClick = onViewAll) {
-                Text("View all")
-                Icon(
-                    Icons.Default.ChevronRight,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
-        }
-
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            items(items) { item ->
-                MenuItemCard(item)
-            }
-        }
-    }
-}
-
-
-@Composable
-fun MenuItemCard(
-    menuItem: MenuItem
-) {
-    Card(
-        modifier = Modifier
-            .size(160.dp)
-            .clip(RoundedCornerShape(12.dp)),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEB3B))
-    ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            // Favorite Icon
-            IconButton(
-                onClick = { /* Toggle favorite */ },
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(4.dp)
-            ) {
-                Icon(
-                    imageVector = if (menuItem.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                    contentDescription = "Favorite",
-                    tint = if (menuItem.isFavorite) Color.Red else Color.Black
-                )
-            }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                // Food Image Placeholder
-                Box(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .background(Color.White, CircleShape)
-                        .align(Alignment.CenterHorizontally)
-                )
-
-                Column {
-                    Text(
-                        text = menuItem.name,
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = menuItem.rating.toString(),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            Icon(
-                                imageVector = Icons.Filled.Star,
-                                contentDescription = null,
-                                tint = Color(0xFFFFD700),
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                        Text(
-                            text = "${menuItem.price.toInt()} DA",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-
+import com.example.fooddeliveryappfrontend.ui.screens.home.composables.CuisineChip
+import com.example.fooddeliveryappfrontend.ui.screens.home.composables.RestaurantSection
+import com.example.fooddeliveryappfrontend.viewModels.RestaurantViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     navController: NavController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: RestaurantViewModel,
+    context: Context
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var selectedCuisine by remember { mutableStateOf<String?>(null) }
     var drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
+    val restaurants by viewModel.restaurants.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+    val error by viewModel.error.collectAsState()
 
     // Sample data
-    val cuisineTypes = remember {
-        listOf(
-            CuisineType("0", "All"),
-            CuisineType("1", "Algerian Cuisine"),
-            CuisineType("2", "Tacos")
-        )
-    }
+//    val cuisineTypes = remember {
+//        listOf(
+//            Cuisine("0", "All"),
+//            Cuisine("1", "Algerian Cuisine"),
+//            Cuisine("2", "Tacos")
+//        )
+//    }
 
     //var selectedCuisine by remember { mutableStateOf("0") } // Default to "All"
 
@@ -288,45 +143,95 @@ fun HomeScreen(
                     contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    items(cuisineTypes) { cuisine ->
-
+                    items(Cuisine.values()) { cuisine -> // Loop through all elements of the Cuisine enum
                         CuisineChip(
                             cuisine = cuisine,
-                            isSelected = selectedCuisine == cuisine.id,
-                            onSelect = { selectedCuisine = cuisine.id }
+                            isSelected = selectedCuisine == cuisine.toString(),
+                            onSelect = { selectedCuisine = cuisine.toString() } // Store the selected Cuisine enum value
                         )
                     }
                 }
 
-                // Restaurant Sections
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(vertical = 16.dp)
-                ) {
-                    // Street Tacos Restaurants Section
-                    item {
-                        RestaurantSection(
-                            title = "Street Tacos Restaurants",
-                            items = listOf(
-                                MenuItem("1", "Mega pizza", 1000.0, "", 4.5),
-                                MenuItem("2", "Tacos", 500.0, "", 4.5)
-                            ),
-                            onViewAll = { navController.navigate("restaurant/1")}
-                        )
-                    }
 
-                    // Sparta Fastfood Section
-                    item {
-                        RestaurantSection(
-                            title = "Sparta Fastfood",
-                            items = listOf(
-                                MenuItem("3", "Mega pizza", 1000.0, "", 4.5),
-                                MenuItem("4", "Tacos", 500.0, "", 4.5)
-                            ),
-                            onViewAll = { /* Handle view all */ }
-                        )
+                LaunchedEffect(Unit) {
+                    viewModel.init(context = context)
+                    viewModel.fetchRestaurants()
+                }
+
+                Box(modifier = Modifier.fillMaxSize()) {
+                    when {
+                        isLoading -> {
+                            CircularProgressIndicator(
+                                modifier = Modifier.align(Alignment.Center)
+                            )
+                        }
+                        error != null -> {
+                            Text(
+                                text = error ?: "Unknown error",
+                                color = Color.Red,
+                                modifier = Modifier
+                                    .align(Alignment.Center)
+                                    .padding(16.dp)
+                            )
+                        }
+                        else -> {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(vertical = 16.dp)
+                            ) {
+                                items(restaurants) { restaurant ->
+                                    RestaurantSection(
+                                        title = restaurant.name,
+                                        items = restaurant.menuItems.flatMap { category ->
+                                            category.foods.map { food ->
+                                                MenuItem(
+                                                    id = food.id.toString(),
+                                                    name = food.name,
+                                                    price = food.price,
+                                                    rating = 0.0f, // You might want to add this to your Food model
+                                                    isFavorite = false // You might want to track this separately
+                                                )
+                                            }
+                                        },
+                                        onViewAll = {
+                                            navController.navigate("restaurant/${restaurant.id}")
+                                        }
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
+
+//                // Restaurant Sections
+//                LazyColumn(
+//                    modifier = Modifier.fillMaxSize(),
+//                    contentPadding = PaddingValues(vertical = 16.dp)
+//                ) {
+//                    // Street Tacos Restaurants Section
+//                    item {
+//                        RestaurantSection(
+//                            title = "Street Tacos Restaurants",
+//                            items = listOf(
+//                                MenuItem("1", "Mega pizza", 1000.0, "", 4.5),
+//                                MenuItem("2", "Tacos", 500.0, "", 4.5)
+//                            ),
+//                            onViewAll = { navController.navigate("restaurant/1")}
+//                        )
+//                    }
+//
+//                    // Sparta Fastfood Section
+//                    item {
+//                        RestaurantSection(
+//                            title = "Sparta Fastfood",
+//                            items = listOf(
+//                                MenuItem("3", "Mega pizza", 1000.0, "", 4.5),
+//                                MenuItem("4", "Tacos", 500.0, "", 4.5)
+//                            ),
+//                            onViewAll = { /* Handle view all */ }
+//                        )
+//                    }
+//                }
             }
         }
 

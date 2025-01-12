@@ -5,11 +5,14 @@ import com.example.fooddeliveryappfrontend.model.DeliveryPerson
 import com.example.fooddeliveryappfrontend.model.Food
 import com.example.fooddeliveryappfrontend.model.Notification
 import com.example.fooddeliveryappfrontend.model.Order
+import com.example.fooddeliveryappfrontend.model.Restaurant
 import com.example.fooddeliveryappfrontend.model.Review
 import com.example.fooddeliveryappfrontend.model.User
 import com.example.fooddeliveryappfrontend.model.UserRole
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.Headers
 import retrofit2.http.POST
 import java.time.LocalDateTime
@@ -27,27 +30,33 @@ data class LoginResponse(
     val data: LoginData?
 )
 
-data class User(
-    val id: Int,
-    val userName: String,
-    val email: String,
-    val phone: String?,
-    val password: String,
-    val profilePicture: String?,
-    val createdAt: LocalDateTime,
-    val updatedAt: LocalDateTime,
-    val deliveryAddresses: List<Address>,
-    val orders: List<Order>,
-    val reviews: List<Review>,
-    val favorites: List<Food>,
-    val isActive: Boolean = true,
-    val role: UserRole = UserRole.USER,
-    val deliveryPerson: List<DeliveryPerson>,
-    val notifications: List<Notification>
+data class RestaurantResponse(
+    val success: Boolean,
+    val message: String,
+    val data: List<Restaurant>,
+    val pagination: Pagination
 )
+
+data class Pagination(
+    val currentPage: Int,
+    val totalPages: Int,
+    val totalItems: Int,
+    val hasMore: Boolean
+)
+
 
 interface AuthService {
     @POST("users/login")
     @Headers("Content-Type: application/json")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
+}
+
+
+
+
+interface RestaurantsApi {
+    @GET("restaurants")
+    suspend fun getRestaurants(
+        @Header("Authorization") token: String
+    ): Response<RestaurantResponse>
 }

@@ -5,6 +5,10 @@ object ServiceProvider {
         ApiClient.retrofit.create(AuthService::class.java)
     }
 
+    val restaurantsApi: RestaurantsApi by lazy {
+        ApiClient.retrofit.create(RestaurantsApi::class.java)
+    }
+
 
 
     // Future services can be added here

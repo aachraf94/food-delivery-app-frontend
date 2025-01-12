@@ -4,9 +4,9 @@ package com.example.fooddeliveryappfrontend.model
 data class MenuItem(
     val id: String,
     val name: String,
-    val price: Double,
+    val price: Float,
     val imageUrl: String? = null,
-    val rating: Double,
+    val rating: Float,
     val description : String? = null ,
     val isFavorite: Boolean = false
 )

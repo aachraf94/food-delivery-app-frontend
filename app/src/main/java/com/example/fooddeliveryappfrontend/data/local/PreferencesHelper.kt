@@ -1,7 +1,9 @@
 package com.example.fooddeliveryappfrontend.data.local
 
+import android.content.ContentValues.TAG
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Log
 
 class PreferencesHelper(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("food_delivery_prefs", Context.MODE_PRIVATE)

@@ -35,7 +35,7 @@ fun LoginScreen(
     LaunchedEffect(Unit) {
         Log.d("LoginScreen", "Screen Composed")
        // Clear any existing token when login screen is shown
-       viewModel.clearToken()
+       //viewModel.clearToken()
    }
 
 
@@ -99,6 +99,7 @@ fun LoginScreen(
                         Log.d("LoginScreen", "Login attempt result: $loginSuccess")
 
                         if (loginSuccess) {
+
                             navController.navigate(Screen.Home.route) {
                                 popUpTo(Screen.Login.route) { inclusive = true }
                             }
