@@ -38,6 +38,12 @@ data class RestaurantResponse(
     val pagination: Pagination
 )
 
+data class ProfileResponse(
+    val success: Boolean,
+    val message: String,
+    val data: User
+)
+
 data class Pagination(
     val currentPage: Int,
     val totalPages: Int,
@@ -50,6 +56,9 @@ interface AuthService {
     @POST("users/login")
     @Headers("Content-Type: application/json")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
+
+    @GET("users/profile")
+    suspend fun getProfile(@Header("Authorization") token: String): Response<ProfileResponse>
 }
 
 

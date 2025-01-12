@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,30 +26,53 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.example.fooddeliveryappfrontend.ui.theme.CustomYellow
+import com.example.fooddeliveryappfrontend.viewModels.ProfileViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
     navController: NavController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: ProfileViewModel
 ) {
+    val context = LocalContext.current
+    val profileState by viewModel.profileState.collectAsState()
     var isEditing = remember { mutableStateOf(false) }
     var profileImage = remember { mutableStateOf<Uri?>(null) }
-    var email = remember { mutableStateOf("user@example.com") }
-    var username = remember { mutableStateOf("Username") }
-    var phoneNumber = remember { mutableStateOf("+213 123456789") }
-    var address = remember { mutableStateOf("123 Street Name, City") }
+    var email = remember { mutableStateOf("") }
+    var username = remember { mutableStateOf("") }
+    var phoneNumber = remember { mutableStateOf("") }
+    var address = remember { mutableStateOf("") }
+
+    // Fetch profile data when screen is created
+    LaunchedEffect(Unit) {
+        viewModel.fetchProfile(context)
+    }
+
+    // Update UI state when profile data is received
+    LaunchedEffect(profileState) {
+        profileState?.onSuccess { user ->
+            email.value = user.email
+            username.value = user.userName  // Changed from username to userName to match your data class
+            phoneNumber.value = user.phone ?: ""  // Changed from phoneNumber to phone
+//            address.value = user.deliveryAddresses.firstOrNull()?.fullAddress ?: ""  // Using the first delivery address
+        }
+    }
 
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -57,112 +81,132 @@ fun ProfileScreen(
     }
 
     Scaffold { paddingValues ->
-        Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            // Profile Image
-            Box(
-                modifier = Modifier
-                    .padding(vertical = 16.dp)
-                    .size(120.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .clickable {
+
+        when {
+            profileState == null -> {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                }
+            }
+            profileState?.isFailure == true -> {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    Text(
+                        text = "Error: ${profileState?.exceptionOrNull()?.message}",
+                        modifier = Modifier.align(Alignment.Center),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+            else ->{
+                Column(
+                    modifier = modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
+                        .padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    // Profile Image
+                    Box(
+                        modifier = Modifier
+                            .padding(vertical = 16.dp)
+                            .size(120.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .clickable {
+                                if (isEditing.value) {
+                                    imagePickerLauncher.launch("image/*")
+                                }
+                            }
+                    ) {
+                        if (profileImage.value != null) {
+                            AsyncImage(
+                                model = profileImage.value,
+                                contentDescription = "Profile Picture",
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = "Add Profile Picture",
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .align(Alignment.Center),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
                         if (isEditing.value) {
-                            imagePickerLauncher.launch("image/*")
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = "Edit Profile Picture",
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .background(
+                                        MaterialTheme.colorScheme.primary,
+                                        CircleShape
+                                    )
+                                    .padding(4.dp),
+                                tint = MaterialTheme.colorScheme.onPrimary
+                            )
                         }
                     }
-            ) {
-                if (profileImage.value != null) {
-                    AsyncImage(
-                        model = profileImage.value,
-                        contentDescription = "Profile Picture",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
-                } else {
-                    Icon(
-                        imageVector = Icons.Default.Person,
-                        contentDescription = "Add Profile Picture",
+
+                    Spacer(modifier = Modifier.height(32.dp))
+
+                    // Profile Fields
+                    OutlinedTextField(
+                        value = email.value,
+                        onValueChange = { if (isEditing.value) email.value = it },
+                        label = { Text("Email Address") },
+                        enabled = isEditing.value,
                         modifier = Modifier
-                            .size(48.dp)
-                            .align(Alignment.Center),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp)
                     )
+
+                    OutlinedTextField(
+                        value = username.value,
+                        onValueChange = { if (isEditing.value) username.value = it },
+                        label = { Text("Username") },
+                        enabled = isEditing.value,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp)
+                    )
+
+                    OutlinedTextField(
+                        value = phoneNumber.value,
+                        onValueChange = { if (isEditing.value) phoneNumber.value = it },
+                        label = { Text("Phone Number") },
+                        enabled = isEditing.value,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp)
+                    )
+
+                    OutlinedTextField(
+                        value = address.value,
+                        onValueChange = { if (isEditing.value) address.value = it },
+                        label = { Text("Address") },
+                        enabled = isEditing.value,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 24.dp)
+                    )
+
+                    Button(
+                        onClick = { isEditing.value = !isEditing.value },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp)
+                    ) {
+                        Text(if (isEditing.value) "Save" else "Update Profile")
+                    }
                 }
 
-                if (isEditing.value) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = "Edit Profile Picture",
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .background(
-                                MaterialTheme.colorScheme.primary,
-                                CircleShape
-                            )
-                            .padding(4.dp),
-                        tint = MaterialTheme.colorScheme.onPrimary
-                    )
-                }
-            }
+            }            }
 
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Profile Fields
-            OutlinedTextField(
-                value = email.value,
-                onValueChange = { if (isEditing.value) email.value = it },
-                label = { Text("Email Address") },
-                enabled = isEditing.value,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp)
-            )
-
-            OutlinedTextField(
-                value = username.value,
-                onValueChange = { if (isEditing.value) username.value = it },
-                label = { Text("Username") },
-                enabled = isEditing.value,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp)
-            )
-
-            OutlinedTextField(
-                value = phoneNumber.value,
-                onValueChange = { if (isEditing.value) phoneNumber.value = it },
-                label = { Text("Phone Number") },
-                enabled = isEditing.value,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp)
-            )
-
-            OutlinedTextField(
-                value = address.value,
-                onValueChange = { if (isEditing.value) address.value = it },
-                label = { Text("Address") },
-                enabled = isEditing.value,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 24.dp)
-            )
-
-            Button(
-                onClick = { isEditing.value = !isEditing.value },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-            ) {
-                Text(if (isEditing.value) "Save" else "Update Profile")
-            }
-        }
     }
 }
 
@@ -174,18 +218,3 @@ sealed class Screen(val route: String) {
     object Profile : Screen("profile")
 }
 
-// Update MainActivity.kt NavHost to include new screens
-/*NavHost(
-navController = navController,
-startDestination = Screen.Login.route
-) {
-    // ... existing routes ...
-    composable(Screen.Favorites.route) {
-        MainScaffold(navController) { paddingValues ->
-            // Favorites screen content
-        }
-    }
-    composable(Screen.Profile.route) {
-        ProfileScreen(navController = navController)
-    }
-}*/

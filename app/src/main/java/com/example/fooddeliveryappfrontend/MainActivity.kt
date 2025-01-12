@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.fooddeliveryappfrontend.ui.MainActivityScreen
 import com.example.fooddeliveryappfrontend.viewModels.CartViewModel
+import com.example.fooddeliveryappfrontend.viewModels.ProfileViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
@@ -34,95 +35,30 @@ class MainActivity : ComponentActivity() {
             FoodDeliveryAppFrontendTheme {
                 val context = LocalContext.current
                  val cartViewModel by viewModels<CartViewModel>()
+                val profileViewModel by viewModels<ProfileViewModel>()
 
                 val navController = rememberNavController()
                 Log.d(TAG, "I willll calll the main screeen ")
-                MainActivityScreen(navController = navController, context = context, cartViewModel= cartViewModel )
+                MainActivityScreen(navController = navController, context = context, cartViewModel= cartViewModel, profileViewModel = profileViewModel )
 
                 // Check if current screen should show bottom navigation
-//                val currentBackStackEntry by navController.currentBackStackEntryAsState()
-//                val shouldShowBottomBar = remember(currentBackStackEntry?.destination?.route) {
-//                    currentBackStackEntry?.destination?.route in setOf(
-//                        Screen.Home.route,
-//                        Screen.Favorites.route,
-//                        Screen.Profile.route
-//                    )
-//                }
+                val currentBackStackEntry by navController.currentBackStackEntryAsState()
+                val shouldShowBottomBar = remember(currentBackStackEntry?.destination?.route) {
+                    currentBackStackEntry?.destination?.route in setOf(
+                        Screen.Home.route,
+                        Screen.Favorites.route,
+                        Screen.Profile.route,
+                        Screen.Cart.route,
+                        Screen.RestaurantDetail.route
+                    )
+                }
 
 
         }
     }
 }
 
-@Composable
-fun FoodDeliveryBottomNavigation(navController: NavHostController) {
-    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
 
-    // Enhanced Bottom Navigation
-    NavigationBar(
-        containerColor = Color.White,
-        modifier = Modifier
-            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
-            .shadow(8.dp, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
-    ) {
-        NavigationBarItem(
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.Home,
-                    contentDescription = "Home",
-                    tint = if (currentRoute == Screen.Home.route) Color(0xFFFFC107) else Color.Gray
-                )
-            },
-            label = null,
-            selected = currentRoute == Screen.Home.route,
-            onClick = {
-                navController.navigate(Screen.Home.route) {
-                    popUpTo(Screen.Home.route) { saveState = true }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            }
-        )
-
-        NavigationBarItem(
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.Favorite,
-                    contentDescription = "Favorites",
-                    tint = if (currentRoute == Screen.Favorites.route) Color(0xFFFFC107) else Color.Gray
-                )
-            },
-            label = null,
-            selected = currentRoute == Screen.Favorites.route,
-            onClick = {
-                navController.navigate(Screen.Favorites.route) {
-                    popUpTo(Screen.Home.route) { saveState = true }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            }
-        )
-
-        NavigationBarItem(
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.Person,
-                    contentDescription = "Profile",
-                    tint = if (currentRoute == Screen.Profile.route) Color(0xFFFFC107) else Color.Gray
-                )
-            },
-            label = null,
-            selected = currentRoute == Screen.Profile.route,
-            onClick = {
-                navController.navigate(Screen.Profile.route) {
-                    popUpTo(Screen.Home.route) { saveState = true }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            }
-        )
-    }
-}
 }
 
 
