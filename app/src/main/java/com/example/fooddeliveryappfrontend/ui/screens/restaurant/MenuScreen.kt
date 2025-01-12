@@ -15,12 +15,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -51,6 +53,7 @@ import com.example.fooddeliveryappfrontend.model.MenuItem
 import com.example.fooddeliveryappfrontend.model.Restaurant
 import com.example.fooddeliveryappfrontend.viewModels.RestaurantViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.fooddeliveryappfrontend.viewModels.CartViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,6 +61,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 fun MenuScreen(
     navController: NavController,
     viewModel: RestaurantViewModel,
+    cartViewModel: CartViewModel,
     restaurantId: String
 ) {
     val selectedRestaurant by viewModel.selectedRestaurant.collectAsState()
@@ -110,7 +114,7 @@ fun MenuScreen(
                         }
 
                         items(selectedRestaurant!!.menuItems) { category ->
-                            CategorySection(category = category)
+                            CategorySection(category = category, viewModel = cartViewModel, restaurant = selectedRestaurant!!)
                         }
                     }
                 }
@@ -121,7 +125,7 @@ fun MenuScreen(
 
 
 @Composable
-fun CategorySection(category: Category) {
+fun CategorySection(category: Category, viewModel: CartViewModel, restaurant: Restaurant) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -136,13 +140,19 @@ fun CategorySection(category: Category) {
         Spacer(modifier = Modifier.height(8.dp))
 
         category.foods.forEach { food ->
-            FoodItem(food = food)
+            FoodItem(food = food,restaurant = restaurant, cartViewModel = viewModel )
         }
     }
 }
 
+
+
 @Composable
-fun FoodItem(food: Food) {
+fun FoodItem(
+    food: Food,
+    restaurant: Restaurant,
+    cartViewModel: CartViewModel
+) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -167,12 +177,17 @@ fun FoodItem(food: Food) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Gray
                 )
+                Text(
+                    text = "${food.price} DZD",
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold
+                )
             }
-            Text(
-                text = "${food.price} DZD",
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Bold
-            )
+            IconButton(
+                onClick = { cartViewModel.addToCart(restaurant, food) }
+            ) {
+                Icon(Icons.Default.Add, contentDescription = "Add to cart")
+            }
         }
     }
 }

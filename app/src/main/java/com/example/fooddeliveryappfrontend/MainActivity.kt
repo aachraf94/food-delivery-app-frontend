@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
@@ -23,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.fooddeliveryappfrontend.ui.MainActivityScreen
+import com.example.fooddeliveryappfrontend.viewModels.CartViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
@@ -31,10 +33,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             FoodDeliveryAppFrontendTheme {
                 val context = LocalContext.current
+                 val cartViewModel by viewModels<CartViewModel>()
 
                 val navController = rememberNavController()
                 Log.d(TAG, "I willll calll the main screeen ")
-                MainActivityScreen(navController = navController, context = context )
+                MainActivityScreen(navController = navController, context = context, cartViewModel= cartViewModel )
 
                 // Check if current screen should show bottom navigation
 //                val currentBackStackEntry by navController.currentBackStackEntryAsState()

@@ -22,13 +22,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import com.example.fooddeliveryappfrontend.ui.screens.cart.CartScreen
 import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
+import com.example.fooddeliveryappfrontend.viewModels.CartViewModel
 
 import com.example.fooddeliveryappfrontend.viewModels.RestaurantViewModel
 
 
 @Composable
-fun MainActivityScreen( navController: NavHostController, context: Context) {
+fun MainActivityScreen( navController: NavHostController, context: Context, cartViewModel: CartViewModel) {
     val loginViewModel: LoginViewModel = viewModel()
     val restaurantViewModel: RestaurantViewModel = viewModel()
     remember {
@@ -88,8 +90,12 @@ fun MainActivityScreen( navController: NavHostController, context: Context) {
                 MenuScreen(
                     navController = navController,
                     viewModel = restaurantViewModel,
-                    restaurantId = restaurantId
+                    restaurantId = restaurantId,
+                    cartViewModel = cartViewModel
                 )
+            }
+            composable(Screen.Cart.route) {
+                CartScreen(navController = navController, viewModel = cartViewModel)
             }
 
             // Other screens
@@ -102,10 +108,8 @@ fun MainActivityScreen( navController: NavHostController, context: Context) {
                 val restaurantId = backStackEntry.arguments?.getString("restaurantId")
                 )
             } */
-            /* composable(Screen.Cart.route) {
-                 CartScreen(navController = navController)
-             }
-             composable(Screen.OrderConfirmation.route) {
+
+             /*composable(Screen.OrderConfirmation.route) {
                  OrderConfirmationScreen(navController = navController)
              }*/
         }
