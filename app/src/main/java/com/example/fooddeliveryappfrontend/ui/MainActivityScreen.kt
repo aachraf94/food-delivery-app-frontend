@@ -37,17 +37,25 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.example.fooddeliveryappfrontend.ui.screens.cart.CartScreen
+import com.example.fooddeliveryappfrontend.ui.screens.favorites.FavoritesScreen
 import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
 import com.example.fooddeliveryappfrontend.viewModels.CartViewModel
+import com.example.fooddeliveryappfrontend.viewModels.FavoritesViewModel
+import com.example.fooddeliveryappfrontend.viewModels.OrderViewModel
 import com.example.fooddeliveryappfrontend.viewModels.ProfileViewModel
+import com.example.fooddeliveryappfrontend.viewModels.RegisterViewModel
 
 import com.example.fooddeliveryappfrontend.viewModels.RestaurantViewModel
 
 
 @Composable
-fun MainActivityScreen( navController: NavHostController, context: Context, cartViewModel: CartViewModel, profileViewModel: ProfileViewModel) {
+fun MainActivityScreen( navController: NavHostController, context: Context, cartViewModel: CartViewModel, profileViewModel: ProfileViewModel)
+{
     val loginViewModel: LoginViewModel = viewModel()
     val restaurantViewModel: RestaurantViewModel = viewModel()
+    val favoritesViewModel: FavoritesViewModel = viewModel()
+    val registerViewModel: RegisterViewModel = viewModel()
+    val orderViewModel: OrderViewModel = viewModel()
 
 
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
@@ -58,6 +66,7 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
             Screen.Profile.route,
             Screen.Cart.route,
             Screen.RestaurantDetail.route
+
         )
     }
 
@@ -93,7 +102,7 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
                 LoginScreen(navController = navController, viewModel = loginViewModel)
             }
             composable(Screen.Register.route) {
-                RegisterScreen(navController = navController)
+                RegisterScreen(navController = navController, viewModel = registerViewModel )
             }
             /*composable(Screen.ForgotPassword.route) {
                 ForgotPasswordScreen(navController = navController)
@@ -101,11 +110,8 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
 
             // Main flows (with bottom navigation)
             composable(Screen.Home.route) {
-                HomeScreen(navController = navController, viewModel = restaurantViewModel, context = context)
+                HomeScreen(navController = navController, viewModel = restaurantViewModel, context = context, favoritesViewModel = favoritesViewModel, loginViewModel = loginViewModel)
             }
-            /*composable(Screen.Favorites.route) {
-                FavoritesScreen(navController = navController)
-            } */
             composable(Screen.Profile.route) {
                 ProfileScreen(navController = navController, viewModel = profileViewModel)
             }
@@ -123,19 +129,14 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
                 )
             }
             composable(Screen.Cart.route) {
-                CartScreen(navController = navController, viewModel = cartViewModel)
+                CartScreen(navController = navController, viewModel = cartViewModel, orderViewModel = orderViewModel, loginViewModel = loginViewModel)
             }
 
-            // Other screens
-            /*composable(
-                route = Screen.RestaurantDetail.route,
-                arguments = listOf(
-                    navArgument("restaurantId") { type = NavType.StringType }
+            composable(Screen.Favorites.route) {
+                FavoritesScreen(
+                    navController = navController,
+                    viewModel = favoritesViewModel
                 )
-            ) { backStackEntry ->
-                val restaurantId = backStackEntry.arguments?.getString("restaurantId")
-                )
-            } */
 
              /*composable(Screen.OrderConfirmation.route) {
                  OrderConfirmationScreen(navController = navController)
@@ -144,6 +145,9 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
     }
 }
 
+
+
+}
 
 @Composable
 fun FoodDeliveryBottomNavigation(navController: NavHostController) {

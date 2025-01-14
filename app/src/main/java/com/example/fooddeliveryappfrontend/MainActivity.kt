@@ -38,7 +38,6 @@ class MainActivity : ComponentActivity() {
                 val profileViewModel by viewModels<ProfileViewModel>()
 
                 val navController = rememberNavController()
-                Log.d(TAG, "I willll calll the main screeen ")
                 MainActivityScreen(navController = navController, context = context, cartViewModel= cartViewModel, profileViewModel = profileViewModel )
 
                 // Check if current screen should show bottom navigation

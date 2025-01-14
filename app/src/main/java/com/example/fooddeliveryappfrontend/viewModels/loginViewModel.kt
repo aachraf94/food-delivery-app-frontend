@@ -8,6 +8,7 @@ import com.example.fooddeliveryappfrontend.data.api.LoginRequest
 import com.example.fooddeliveryappfrontend.data.api.ServiceProvider
 import com.example.fooddeliveryappfrontend.data.api.ServiceProvider.authService
 import com.example.fooddeliveryappfrontend.data.local.PreferencesHelper
+import com.example.fooddeliveryappfrontend.data.local.PreferencesManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -20,11 +21,16 @@ class LoginViewModel : ViewModel() {
     private var preferencesHelper: PreferencesHelper? = null
 
     fun init(context: Context) {
-        if (preferencesHelper == null) {
-            Log.d(TAG, "Initializing PreferencesHelper")
-            preferencesHelper = PreferencesHelper(context)
-        }
+        preferencesHelper = PreferencesManager.getInstance(context)
+        Log.d(TAG, "LoginViewModel initialized with PreferencesHelper")
     }
+
+//    fun init(context: Context) {
+//        if (preferencesHelper == null) {
+//            Log.d(TAG, "Initializing PreferencesHelper")
+//            preferencesHelper = PreferencesHelper(context)
+//        }
+//    }
 
     suspend fun login(email: String, password: String): Boolean {
         // Check if initialized

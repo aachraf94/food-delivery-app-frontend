@@ -67,9 +67,7 @@ data class Restaurant(
     val _count: ReviewCount
 )
 
-data class ReviewCount(
-    val reviews: Int
-)
+
 
 data class Category(
     val id: Int,
@@ -89,6 +87,10 @@ data class Food(
     val category: Category,
     val orderItems: List<OrderItem> = emptyList(),
     val users: List<User> = emptyList()
+)
+
+data class ReviewCount(
+    val reviews: Int
 )
 
 data class Order(

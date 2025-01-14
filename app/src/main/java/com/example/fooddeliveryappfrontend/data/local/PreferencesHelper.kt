@@ -5,6 +5,22 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
 
+
+object PreferencesManager {
+    private var instance: PreferencesHelper? = null
+    private const val PREFS_NAME = "food_delivery_prefs"
+    private const val KEY_TOKEN = "JWT_TOKEN"
+
+    @Synchronized
+    fun getInstance(context: Context): PreferencesHelper {
+        return instance ?: kotlin.run {
+            val appContext = context.applicationContext
+            PreferencesHelper(appContext).also { instance = it }
+        }
+    }
+}
+
+
 class PreferencesHelper(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("food_delivery_prefs", Context.MODE_PRIVATE)
 
@@ -18,6 +34,11 @@ class PreferencesHelper(context: Context) {
 
     fun clearToken() {
         prefs.edit().remove("JWT_TOKEN").apply()
+    }
+
+    companion object {
+        private const val PREFS_NAME = "food_delivery_prefs"
+        private const val KEY_TOKEN = "JWT_TOKEN"
     }
 }
 

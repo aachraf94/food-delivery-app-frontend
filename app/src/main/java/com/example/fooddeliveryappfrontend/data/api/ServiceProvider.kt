@@ -9,7 +9,8 @@ object ServiceProvider {
         ApiClient.retrofit.create(RestaurantsApi::class.java)
     }
 
+    val orderApiService: OrderApiService by lazy {
+        ApiClient.retrofit.create(OrderApiService::class.java)
+    }
 
-
-    // Future services can be added here
 }

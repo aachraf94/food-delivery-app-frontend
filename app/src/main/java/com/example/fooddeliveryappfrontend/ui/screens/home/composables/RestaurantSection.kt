@@ -20,12 +20,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.fooddeliveryappfrontend.model.MenuItem
+import com.example.fooddeliveryappfrontend.viewModels.FavoritesViewModel
 
 @Composable
 fun RestaurantSection(
     title: String,
     items: List<MenuItem>,
-    onViewAll: () -> Unit
+    onViewAll: () -> Unit,
+    favoritesViewModel: FavoritesViewModel
 ) {
     Column(modifier = Modifier.padding(vertical = 8.dp)) {
         Row(
@@ -48,13 +50,17 @@ fun RestaurantSection(
                 )
             }
         }
-
+        // Header remains the same
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(items) { item ->
-                MenuItemCard(item)
+                MenuItemCard(
+                    menuItem = item,
+                    restaurantName = title,
+                    favoritesViewModel = favoritesViewModel
+                )
             }
         }
     }
