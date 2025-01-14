@@ -23,7 +23,7 @@ import com.example.fooddeliveryappfrontend.model.MenuItem
 import com.example.fooddeliveryappfrontend.ui.screens.home.composables.RestaurantSection
 import com.example.fooddeliveryappfrontend.viewModels.FavoritesViewModel
 
-// Updated FavoritesScreen.kt
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoritesScreen(

@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -34,9 +35,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.example.fooddeliveryappfrontend.ui.theme.CustomYellow
@@ -58,6 +62,8 @@ fun ProfileScreen(
     var username = remember { mutableStateOf("") }
     var phoneNumber = remember { mutableStateOf("") }
     var address = remember { mutableStateOf("") }
+    val updateState by viewModel.updateState.collectAsState()
+
 
     // Fetch profile data when screen is created
     LaunchedEffect(Unit) {
@@ -195,8 +201,29 @@ fun ProfileScreen(
                             .padding(bottom = 24.dp)
                     )
 
+
+                    ChangePasswordButton(
+                        onClick = {
+                            navController.navigate(Screen.ResetPassword.route)
+                        }
+                    )
+
                     Button(
-                        onClick = { isEditing.value = !isEditing.value },
+                        onClick = {
+                            if (isEditing.value) {
+                                // Save changes
+                                viewModel.updateProfile(
+                                    context,
+                                    username.value,
+                                    phoneNumber.value,
+                                    profileImage.value
+                                )
+                                isEditing.value = false
+                            } else {
+                                // Enter edit mode
+                                isEditing.value = true
+                            }
+                        },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(50.dp)
@@ -216,5 +243,21 @@ sealed class Screen(val route: String) {
     // ... existing routes ...
     object Favorites : Screen("favorites")
     object Profile : Screen("profile")
+    object ResetPassword : Screen("reset_password")
+}
+
+@Composable
+fun ChangePasswordButton(onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        modifier = Modifier.padding(vertical = 8.dp)
+    ) {
+        Text(
+            text = "Change password?",
+            color = Color.Red,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
 }
 

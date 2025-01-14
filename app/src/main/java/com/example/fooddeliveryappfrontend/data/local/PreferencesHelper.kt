@@ -1,15 +1,19 @@
 package com.example.fooddeliveryappfrontend.data.local
 
-import android.content.ContentValues.TAG
+
 import android.content.Context
 import android.content.SharedPreferences
-import android.util.Log
+import com.example.fooddeliveryappfrontend.model.MenuItem
+import com.google.gson.reflect.TypeToken
+import com.google.gson.Gson
+
 
 
 object PreferencesManager {
     private var instance: PreferencesHelper? = null
     private const val PREFS_NAME = "food_delivery_prefs"
     private const val KEY_TOKEN = "JWT_TOKEN"
+    private const val KEY_FAVORITES = "favorites"
 
     @Synchronized
     fun getInstance(context: Context): PreferencesHelper {
@@ -23,6 +27,8 @@ object PreferencesManager {
 
 class PreferencesHelper(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("food_delivery_prefs", Context.MODE_PRIVATE)
+    private val gson: Gson = Gson()
+    private val PROFILE_PICTURE_KEY = "profile_picture_uri"
 
     fun saveToken(token: String) {
         prefs.edit().putString("JWT_TOKEN", token).apply()
@@ -36,10 +42,43 @@ class PreferencesHelper(context: Context) {
         prefs.edit().remove("JWT_TOKEN").apply()
     }
 
+    fun saveFavorites(favorites: Map<String, List<MenuItem>>) {
+        val favoritesJson = gson.toJson(favorites)
+        prefs.edit().putString(KEY_FAVORITES, favoritesJson).apply()
+    }
+
+    fun getFavorites(): Map<String, List<MenuItem>> {
+        val favoritesJson = prefs.getString(KEY_FAVORITES, null)
+        return if (favoritesJson != null) {
+            try {
+                val type = object : TypeToken<Map<String, List<MenuItem>>>() {}.type
+                gson.fromJson(favoritesJson, type)
+            } catch (e: Exception) {
+                emptyMap()
+            }
+        } else {
+            emptyMap()
+        }
+    }
+
+    fun saveProfilePictureUri(uri: String?) {
+        prefs.edit().putString(PROFILE_PICTURE_KEY, uri).apply()
+    }
+
+    fun getProfilePictureUri(): String? {
+        return prefs.getString(PROFILE_PICTURE_KEY, null)
+    }
+
+
     companion object {
         private const val PREFS_NAME = "food_delivery_prefs"
         private const val KEY_TOKEN = "JWT_TOKEN"
+        private const val KEY_FAVORITES = "favorites"
     }
+
+
+
+
 }
 
 

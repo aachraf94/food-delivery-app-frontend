@@ -150,30 +150,21 @@ data class Payment(
 )
 
 enum class Cuisine {
-    INDIAN,
-    ASIAN,
-    BURGERS,
-    DESSERTS,
-    SANDWICHES,
-    SUSHI,
-    TACOS,
-    SALADS,
-    PIZZA,
-    CREPES,
-    TUNISIAN,
-    SYRIAN,
-    DONUTS,
+    ALL,
     ITALIAN,
-    PASTRY,
-    FRIED_CHICKEN,
-    SHAWARMA,
+    CHINESE,
+    JAPANESE,
+    INDIAN,
     MEXICAN,
-    ALGERIAN,
-    GRILL,
-    HOT_DOG,
-    SEAFOOD,
-    TEA,
-    ICE_CREAM
+    FRENCH,
+    AMERICAN,
+    MEDITERRANEAN,
+    THAI,
+    VIETNAMESE,
+    KOREAN,
+    GREEK,
+    TURKISH,
+    MOROCCAN
 }
 
 enum class OrderStatus {

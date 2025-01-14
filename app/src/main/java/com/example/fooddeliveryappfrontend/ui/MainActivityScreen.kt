@@ -38,6 +38,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.example.fooddeliveryappfrontend.ui.screens.cart.CartScreen
 import com.example.fooddeliveryappfrontend.ui.screens.favorites.FavoritesScreen
+import com.example.fooddeliveryappfrontend.ui.screens.profile.ResetPasswordScreen
 import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
 import com.example.fooddeliveryappfrontend.viewModels.CartViewModel
 import com.example.fooddeliveryappfrontend.viewModels.FavoritesViewModel
@@ -77,6 +78,7 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
 
     // Initialize ViewModel with context
     LaunchedEffect(Unit) {
+        favoritesViewModel.init(context)
         if (loginViewModel.isLoggedIn()) {
             navController.navigate(Screen.Home.route) {
                 popUpTo(Screen.Login.route) { inclusive = true }
@@ -132,16 +134,26 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
                 CartScreen(navController = navController, viewModel = cartViewModel, orderViewModel = orderViewModel, loginViewModel = loginViewModel)
             }
 
+            composable(Screen.ResetPassword.route) {
+                ResetPasswordScreen(
+                    navController = navController,
+                    viewModel = profileViewModel
+                )
+            }
+
             composable(Screen.Favorites.route) {
                 FavoritesScreen(
                     navController = navController,
                     viewModel = favoritesViewModel
                 )
 
-             /*composable(Screen.OrderConfirmation.route) {
-                 OrderConfirmationScreen(navController = navController)
-             }*/
         }
+
+            /*composable(Screen.OrderConfirmation.route) {
+                OrderConfirmationScreen(navController = navController)
+            }*/
+
+
     }
 }
 

@@ -1,6 +1,7 @@
 package com.example.fooddeliveryappfrontend.viewModels
 
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.fooddeliveryappfrontend.data.api.RestaurantsApi
@@ -16,7 +17,7 @@ import kotlinx.coroutines.launch
 class RestaurantViewModel() : ViewModel() {
 
     private val restaurantsApi = ServiceProvider.restaurantsApi
-   private var preferencesHelper: PreferencesHelper? = null
+    private var preferencesHelper: PreferencesHelper? = null
 
     private val _restaurants = MutableStateFlow<List<Restaurant>>(emptyList())
     val restaurants: StateFlow<List<Restaurant>> = _restaurants.asStateFlow()
@@ -63,6 +64,7 @@ class RestaurantViewModel() : ViewModel() {
                     _error.value = "Not authenticated"
                     return@launch
                 }
+                Log.d("RestaurantViewModel", "Searching with query: ${_searchQuery.value}, cuisine: ${_selectedCuisine.value?.name}")
 
                 val response = restaurantsApi.searchRestaurants(
                     token = "Bearer $token",
@@ -70,19 +72,28 @@ class RestaurantViewModel() : ViewModel() {
                     cuisine = _selectedCuisine.value?.name
                 )
 
+                if (!response.isSuccessful) {
+                    Log.e("RestaurantViewModel", "Search failed with code: ${response.code()}")
+                    Log.e("RestaurantViewModel", "Error body: ${response.errorBody()?.string()}")
+                }
+
                 if (response.isSuccessful) {
                     response.body()?.let { restaurantResponse ->
                         if (restaurantResponse.success) {
                             _restaurants.value = restaurantResponse.data
+                            Log.d("RestaurantViewModel", "Search successful, found ${restaurantResponse.data.size} restaurants")
                         } else {
                             _error.value = restaurantResponse.message
+                            Log.d("RestaurantViewModel", "Search successful, found ${restaurantResponse.data.size} restaurants")
                         }
                     }
                 } else {
                     _error.value = "Failed to fetch restaurants"
                 }
             } catch (e: Exception) {
+                Log.e("RestaurantViewModel", "Search error", e)
                 _error.value = e.message ?: "Unknown error occurred"
+
             } finally {
                 _isLoading.value = false
             }
@@ -101,14 +112,21 @@ class RestaurantViewModel() : ViewModel() {
                     _error.value = "Not authenticated"
                     return@launch
                 }
-
+                Log.d("RestaurantViewModel", "Fetching restaurants...")
                 val response = restaurantsApi.getRestaurants("Bearer $token")
+
+                if (!response.isSuccessful) {
+                    Log.e("RestaurantViewModel", "Fetch failed with code: ${response.code()}")
+                    Log.e("RestaurantViewModel", "Error body: ${response.errorBody()?.string()}")
+                }
 
                 if (response.isSuccessful) {
                     response.body()?.let { restaurantResponse ->
                         if (restaurantResponse.success) {
                             _restaurants.value = restaurantResponse.data
+                            Log.d("RestaurantViewModel", "Fetch successful, found ${restaurantResponse.data.size} restaurants")
                         } else {
+                            Log.e("RestaurantViewModel", "Fetch response not successful: ${restaurantResponse.message}")
                             _error.value = restaurantResponse.message
                         }
                     }
@@ -116,6 +134,7 @@ class RestaurantViewModel() : ViewModel() {
                     _error.value = "Failed to fetch restaurants"
                 }
             } catch (e: Exception) {
+                Log.e("RestaurantViewModel", "Fetch error", e)
                 _error.value = e.message ?: "Unknown error occurred"
             } finally {
                 _isLoading.value = false

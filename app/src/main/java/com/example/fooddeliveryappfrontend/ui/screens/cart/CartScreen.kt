@@ -135,34 +135,6 @@ fun CartScreen(
         )
     }
 
-
-
-
-
-
-
-
-//            confirmButton = {
-//                Button(
-//                    onClick = {
-//                        // Handle confirm action, e.g., place order
-//                        showConfirmDialog = false // Close the dialog
-//                        Toast.makeText(context, "Order confirmed!", Toast.LENGTH_SHORT).show()
-//                    },
-//                    modifier = Modifier.fillMaxWidth(),
-//                    enabled = cartItems.isNotEmpty()
-//                ) {
-//                    Text(text = "CONFIRM", fontSize = 16.sp)
-//                }
-//            },
-//            dismissButton = {
-//                TextButton(onClick = { showConfirmDialog = false }) {
-//                    Text("Cancel")
-//                }
-//            }
-//        )
-//    }
-
     Column(modifier = Modifier
         .fillMaxSize()
         .padding(16.dp)

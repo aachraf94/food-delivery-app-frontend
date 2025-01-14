@@ -16,6 +16,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.fooddeliveryappfrontend.model.Cuisine
 
+
+
+
 @Composable
 fun CuisineChip(
     cuisine: Cuisine, // Accept Cuisine directly

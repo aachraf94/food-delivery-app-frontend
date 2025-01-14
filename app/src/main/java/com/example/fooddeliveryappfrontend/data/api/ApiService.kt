@@ -15,6 +15,7 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Headers
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 import java.time.LocalDateTime
@@ -32,12 +33,6 @@ data class LoginResponse(
     val success: Boolean,
     val message: String,
     val data: LoginData?
-)
-
-data class ProfileResponse(
-    val success: Boolean,
-    val message: String,
-    val data: User
 )
 
 
@@ -85,6 +80,22 @@ data class ErrorResponse(
 
 data class LoginRequest(val email: String, val password: String)
 
+data class ProfileResponse(
+    val success: Boolean,
+    val message: String,
+    val data: User
+)
+
+data class ChangePasswordRequest(
+    val oldPassword: String,
+    val newPassword: String
+)
+
+data class BaseResponse(
+    val success: Boolean,
+    val message: String
+)
+
 interface AuthService {
     @POST("users/login")
     @Headers("Content-Type: application/json")
@@ -96,6 +107,19 @@ interface AuthService {
     @POST("users/register")
     @Headers("Content-Type: application/json")
     suspend fun register(@Body request: RegisterRequest): Response<RegisterResponse>
+
+    @PUT("users/profile")
+    suspend fun updateProfile(
+        @Header("Authorization") token: String,
+        @Body updateData: Map<String, String>
+    ): Response<ProfileResponse>
+
+    @PUT("users/change-password")
+    suspend fun changePassword(
+        @Header("Authorization") token: String,
+        @Body passwordData: ChangePasswordRequest
+    ): Response<BaseResponse>
+
 }
 
 data class OrderItemRequest(
@@ -149,10 +173,16 @@ data class Pagination(
 interface OrderApiService {
 
 
+//    @POST("orders/create")
+//    suspend fun createOrder(
+//        @Header("Authorization") token: String,
+//        @Body request: CreateOrderRequest
+//    ): Response<Order>
+
     @POST("orders/create")
     suspend fun createOrder(
         @Header("Authorization") token: String,
-        @Body request: CreateOrderRequest
+        @Body orderRequest: CreateOrderRequest
     ): Response<Order>
 
 //    @POST("orders")
