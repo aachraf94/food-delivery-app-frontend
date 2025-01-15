@@ -39,5 +39,5 @@ fun FoodDeliveryAppFrontendTheme(
 val customColorScheme = lightColorScheme(
     primary = CustomYellow,
     onPrimary = CustomYellow,
-    // Add other color overrides if needed
+
 )

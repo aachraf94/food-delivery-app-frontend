@@ -38,6 +38,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.example.fooddeliveryappfrontend.ui.screens.cart.CartScreen
 import com.example.fooddeliveryappfrontend.ui.screens.favorites.FavoritesScreen
+import com.example.fooddeliveryappfrontend.ui.screens.order.OrdersScreen
 import com.example.fooddeliveryappfrontend.ui.screens.profile.ResetPasswordScreen
 import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
 import com.example.fooddeliveryappfrontend.ui.screens.welcome.WelcomeScreen
@@ -104,12 +105,19 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
             composable(Screen.Welcome.route) {
                 WelcomeScreen(navController = navController)
             }
-            // Auth flows
+
             composable(Screen.Login.route) {
                 LoginScreen(navController = navController, viewModel = loginViewModel)
             }
             composable(Screen.Register.route) {
                 RegisterScreen(navController = navController, viewModel = registerViewModel )
+            }
+
+            composable(Screen.Orders.route) {
+                OrdersScreen(
+                    viewModel = orderViewModel,
+                    navController = navController
+                )
             }
 
             composable(Screen.Home.route) {
@@ -150,16 +158,6 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
 
         }
 
-            /*composable(Screen.OrderConfirmation.route) {
-                OrderConfirmationScreen(navController = navController)
-            }*/
-
-            /*composable(Screen.ForgotPassword.route) {
-              ForgotPasswordScreen(navController = navController)
-          }*/
-
-
-
         }
 }
 
@@ -171,7 +169,7 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
 fun FoodDeliveryBottomNavigation(navController: NavHostController) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
 
-    // Enhanced Bottom Navigation
+
     NavigationBar(
         containerColor = Color.White,
         modifier = Modifier

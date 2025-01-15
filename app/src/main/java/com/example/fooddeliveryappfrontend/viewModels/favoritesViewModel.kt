@@ -49,7 +49,7 @@ class FavoritesViewModel : ViewModel() {
 
         _favorites.value = currentFavorites
 
-        // Save to SharedPreferences
+
         viewModelScope.launch {
             preferencesHelper.saveFavorites(currentFavorites)
         }

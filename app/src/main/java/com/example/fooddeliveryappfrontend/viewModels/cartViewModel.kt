@@ -14,7 +14,6 @@ data class CartItem(
     val description: String,
     val price: Float,
     var quantity: Int,
-    // Add these to track which restaurant/food this item belongs to
     val restaurantId: Int,
     val foodId: Int,
     val restaurantName: String
@@ -38,13 +37,12 @@ class CartViewModel : ViewModel() {
 
         // Check if trying to add item from different restaurant
         if (currentItems.isNotEmpty() && currentItems[0].restaurantId != restaurant.id) {
-            // Handle error - can't add items from different restaurants
+
             return
         }
 
         val existingItem = currentItems.find { it.foodId == food.id }
         if (existingItem != null) {
-            // Update quantity if item exists
             existingItem.quantity++
         } else {
             // Add new item

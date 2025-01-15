@@ -23,6 +23,37 @@ data class User(
     val notifications: List<Notification> = emptyList()
 )
 
+data class Order(
+    val id: Int,
+    val userId: Int,
+    val user: User,
+    val restaurantId: Int,
+    val restaurant: Restaurant,
+    val status: OrderStatus,
+    val totalPrice: Float,
+    val deliveryAddress: String,
+    val orderItems: List<OrderItem> = emptyList(),
+    val createdAt: LocalDateTime,
+    val updatedAt: LocalDateTime,
+    val paymentId: Int?,
+    val payment: Payment?,
+    val deliveryPersonId: Int?,
+    val deliveryPerson: DeliveryPerson?,
+    val deliveryNotes: String?,
+    val estimatedDeliveryTime: LocalDateTime?,
+    val actualDeliveryTime: LocalDateTime?
+)
+
+data class OrderItem(
+    val id: Int,
+    val orderId: Int,
+    val foodId: Int,
+    val quantity: Int,
+    val addons: String?,
+    val order: Order,
+    val food: Food
+)
+
 data class Address(
     val id: Int,
     val street: String,
@@ -32,23 +63,15 @@ data class Address(
     val user: User
 )
 
-//data class Restaurant(
-//    val id: Int,
-//    val name: String,
-//    val photo: String,
-//    val address: String,
-//    val mapLocation: String?,
-//    val contactInfo: String?,
-//    val cuisineTypes: Cuisine,
-//    val openingHours: String,
-//    val deliveryTime: Int,
-//    val deliveryFees: Float,
-//    val rating: Float = 0.0f,
-//    val reviewCount: Int = 0,
-//    val menuItems: List<Category> = emptyList(),
-//    val reviews: List<Review> = emptyList(),
-//    val orders: List<Order> = emptyList()
-//)
+data class MenuItem(
+    val id: String,
+    val name: String,
+    val price: Float,
+    val imageUrl: String? = null,
+    val rating: Float,
+    val description : String? = null ,
+    val isFavorite: Boolean = false
+)
 
 data class Restaurant(
     val id: Int,
@@ -94,36 +117,6 @@ data class ReviewCount(
     val reviews: Int
 )
 
-data class Order(
-    val id: Int,
-    val userId: Int,
-    val user: User,
-    val restaurantId: Int,
-    val restaurant: Restaurant,
-    val status: OrderStatus,
-    val totalPrice: Float,
-    val deliveryAddress: String,
-    val orderItems: List<OrderItem> = emptyList(),
-    val createdAt: LocalDateTime,
-    val updatedAt: LocalDateTime,
-    val paymentId: Int?,
-    val payment: Payment?,
-    val deliveryPersonId: Int?,
-    val deliveryPerson: DeliveryPerson?,
-    val deliveryNotes: String?,
-    val estimatedDeliveryTime: LocalDateTime?,
-    val actualDeliveryTime: LocalDateTime?
-)
-
-data class OrderItem(
-    val id: Int,
-    val orderId: Int,
-    val foodId: Int,
-    val quantity: Int,
-    val addons: String?,
-    val order: Order,
-    val food: Food
-)
 
 
 data class Review(
@@ -134,8 +127,10 @@ data class Review(
     val userId: Int,
     val restaurant: Restaurant,
     val user: User,
-    val createdAt: LocalDateTime,
-    val updatedAt: LocalDateTime
+//    val createdAt: LocalDateTime,
+//    val updatedAt: LocalDateTime
+    val createdAt: String,
+    val updatedAt: String
 )
 
 data class Payment(

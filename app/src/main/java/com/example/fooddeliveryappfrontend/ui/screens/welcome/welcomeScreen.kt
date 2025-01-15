@@ -27,7 +27,7 @@ fun WelcomeScreen(navController: NavController) {
     ) {
         // Background image
         Image(
-            painter = painterResource(id = R.drawable.background), // Replace with your background image name
+            painter = painterResource(id = R.drawable.background),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
@@ -49,8 +49,8 @@ fun WelcomeScreen(navController: NavController) {
             // Get Started Button
             Button(
                 onClick = {
-                    // Navigate to the next screen
-                    navController.navigate(Screen.Login.route) // Replace "home" with your target route
+
+                    navController.navigate(Screen.Login.route)
                 },
                 modifier = Modifier
                     .fillMaxWidth(0.8f)

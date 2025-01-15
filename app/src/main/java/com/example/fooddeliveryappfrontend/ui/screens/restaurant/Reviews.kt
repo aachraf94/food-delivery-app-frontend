@@ -32,7 +32,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.fooddeliveryappfrontend.model.Review
+import java.time.Instant
 import java.time.LocalDateTime
+import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 
 
@@ -149,13 +151,22 @@ fun RatingBar(rating: Int) {
     }
 }
 
-private fun formatDate(dateTime: LocalDateTime): String {
+
+private fun formatDate(dateTimeStr: String): String {
     return try {
+        Log.d("ReviewCard", "Raw date string: $dateTimeStr")
+
+        // Parse the ISO 8601 string to LocalDateTime
+        val instant = Instant.parse(dateTimeStr)
+        val dateTime = LocalDateTime.ofInstant(instant, ZoneOffset.UTC)
+
+        // Format the date
         DateTimeFormatter
             .ofPattern("MMM d, yyyy")
             .format(dateTime)
     } catch (e: Exception) {
-        Log.e("formatDate", "Error formatting date: ${e.message}")
+        Log.e("ReviewCard", "Error formatting date", e)
+        Log.e("ReviewCard", "Date string was: $dateTimeStr")
         "Date unavailable"
     }
 }

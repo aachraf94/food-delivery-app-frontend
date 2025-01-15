@@ -64,16 +64,9 @@ data class UserData(
     val isActive: Boolean
 )
 
-//// Data classes for order creation
-//data class CreateOrderRequest(
-//    val restaurantId: Int,
-//    val deliveryNotes: String?,
-//    val items: List<CreateOrderItemRequest>
-//)
 
 
 
-// Update error response format
 data class ErrorResponse(
     val error: String
 )
@@ -103,11 +96,6 @@ data class ForgotPasswordRequest(
     val email: String
 )
 
-//data class GoogleAuthResponse(
-//    val success: Boolean,
-//    val message: String,
-//    val data: AuthData?
-//)
 
 interface AuthService {
     @POST("users/login")
@@ -188,30 +176,15 @@ data class Pagination(
 
 interface OrderApiService {
 
-
-//    @POST("orders/create")
-//    suspend fun createOrder(
-//        @Header("Authorization") token: String,
-//        @Body request: CreateOrderRequest
-//    ): Response<Order>
-
     @POST("orders/create")
     suspend fun createOrder(
         @Header("Authorization") token: String,
         @Body orderRequest: CreateOrderRequest
     ): Response<Order>
 
-//    @POST("orders")
-//    suspend fun createOrder(
-//        @Header("Authorization") token: String,
-//        @Body orderRequest: CreateOrderRequest
-//    ): Response<ApiResponse<Order>>
+    @GET("orders")
+    suspend fun getOrders(@Header("Authorization") token: String): Response<List<Order>>
+
 }
 
 
-
-//    @GET("restaurants/{id}")
-//    suspend fun getRestaurantById(
-//        @Header("Authorization") token: String,
-//        @Path("id") restaurantId: Int
-//    ): Response<ApiResponse<Restaurant>>

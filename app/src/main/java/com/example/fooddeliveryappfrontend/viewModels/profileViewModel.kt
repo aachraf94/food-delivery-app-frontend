@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 
+
 class ProfileViewModel : ViewModel() {
     private val _profileState = MutableStateFlow<Result<User>?>(null)
     val profileState: StateFlow<Result<User>?> = _profileState
@@ -63,17 +64,17 @@ class ProfileViewModel : ViewModel() {
                     return@launch
                 }
 
-                // Save profile picture URI to SharedPreferences
+
                 if (profilePictureUri != null) {
                     preferencesHelper.saveProfilePictureUri(profilePictureUri.toString())
                 }
 
-                // Prepare update data
+
                 val updateData = mutableMapOf<String, String>()
                 updateData["userName"] = username
                 updateData["phone"] = phone
 
-                // Make API call to update profile
+
                 val response = ServiceProvider.authService.updateProfile(
                     "Bearer $token",
                     updateData
@@ -102,7 +103,7 @@ class ProfileViewModel : ViewModel() {
     ) {
         viewModelScope.launch {
             try {
-                // Validate passwords
+
                 when {
                     newPassword.length < 8 -> {
                         _passwordUpdateState.value = Result.failure(
@@ -123,7 +124,7 @@ class ProfileViewModel : ViewModel() {
                         return@launch
                     }
                 }
-                // Use PreferencesManager instead of direct PreferencesHelper instantiation
+
                 val token = PreferencesManager.getInstance(context).getToken()
 
                 if (token == null) {

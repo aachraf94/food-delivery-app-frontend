@@ -1,6 +1,8 @@
 package com.example.fooddeliveryappfrontend.ui.screens.profile
 
+import android.content.Context
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -43,9 +45,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
+import com.example.fooddeliveryappfrontend.data.local.PreferencesManager
 import com.example.fooddeliveryappfrontend.ui.theme.CustomYellow
 import com.example.fooddeliveryappfrontend.viewModels.ProfileViewModel
-
+import androidx.lifecycle.viewModelScope
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -261,4 +264,3 @@ fun ChangePasswordButton(onClick: () -> Unit, text: String) {
         )
     }
 }
-

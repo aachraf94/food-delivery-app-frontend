@@ -84,7 +84,8 @@ fun HomeScreen(
                         .clickable {
                             scope.launch {
                                 drawerState.close()
-                                // navController.navigate(Screen.Orders.route)
+                                // here I should be able to navigate to the order screen
+                                navController.navigate(Screen.Orders.route)
                             }
                         }
                         .padding(horizontal = 16.dp, vertical = 12.dp),

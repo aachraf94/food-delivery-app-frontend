@@ -17,5 +17,5 @@ val Typography = androidx.compose.material3.Typography(
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     )
-    // Add other text styles as needed
+
 )

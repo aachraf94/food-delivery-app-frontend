@@ -31,13 +31,6 @@ class LoginViewModel : ViewModel() {
         Log.d(TAG, "LoginViewModel initialized with PreferencesHelper")
     }
 
-//    fun init(context: Context) {
-//        if (preferencesHelper == null) {
-//            Log.d(TAG, "Initializing PreferencesHelper")
-//            preferencesHelper = PreferencesHelper(context)
-//        }
-//    }
-
     suspend fun login(email: String, password: String): Boolean {
         // Check if initialized
         if (preferencesHelper == null) {
