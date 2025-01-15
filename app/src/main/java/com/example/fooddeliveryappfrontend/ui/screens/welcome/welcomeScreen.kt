@@ -43,13 +43,6 @@ fun WelcomeScreen(navController: NavController) {
         ) {
             Spacer(modifier = Modifier.weight(1f))
 
-            // App Title or Text
-            Text(
-                text = "Food for Everyone",
-                fontSize = 36.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFFFFC107) // Use the color matching your design
-            )
 
             Spacer(modifier = Modifier.weight(1f))
 

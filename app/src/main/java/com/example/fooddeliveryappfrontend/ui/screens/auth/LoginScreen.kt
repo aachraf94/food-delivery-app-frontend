@@ -64,6 +64,9 @@ fun LoginScreen(
         )
     }
 
+    Scaffold {
+
+    }
 
     Column(
         modifier = modifier
@@ -160,12 +163,7 @@ fun LoginScreen(
 
 
 
-        TextButton(
-            onClick = { navController.navigate(Screen.ForgotPassword.route) },
-            modifier = Modifier.padding(top = 8.dp)
-        ) {
-            Text("Forgot Password?")
-        }
+
 
         Row(
             modifier = Modifier
