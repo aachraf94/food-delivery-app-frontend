@@ -25,7 +25,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.AlertDialog
+import androidx.compose.material.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
@@ -48,7 +50,8 @@ import com.example.fooddeliveryappfrontend.viewModels.CartItem
 import com.example.fooddeliveryappfrontend.viewModels.CartViewModel
 import com.example.fooddeliveryappfrontend.viewModels.LoginViewModel
 import com.example.fooddeliveryappfrontend.viewModels.OrderViewModel
-import kotlinx.coroutines.launch
+import androidx.compose.ui.graphics.Color
+
 
 @Composable
 fun CartScreen(
@@ -265,9 +268,11 @@ fun AddMoreItemsSection(onClick: () -> Unit) {
 fun ConfirmButton(onClick: () -> Unit) {
     Button(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(8.dp),
+
+
     ) {
         Text(text = "CONFIRM", fontSize = 16.sp)
     }
 }
-
