@@ -203,6 +203,7 @@ fun ProfileScreen(
 
 
                     ChangePasswordButton(
+                        text = "Change password?",
                         onClick = {
                             navController.navigate(Screen.ResetPassword.route)
                         }
@@ -247,13 +248,13 @@ sealed class Screen(val route: String) {
 }
 
 @Composable
-fun ChangePasswordButton(onClick: () -> Unit) {
+fun ChangePasswordButton(onClick: () -> Unit, text: String) {
     TextButton(
         onClick = onClick,
         modifier = Modifier.padding(vertical = 8.dp)
     ) {
         Text(
-            text = "Change password?",
+            text = text,
             color = Color.Red,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold

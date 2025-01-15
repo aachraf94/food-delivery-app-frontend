@@ -5,6 +5,7 @@ sealed class Screen(val route: String) {
     object Home : Screen("home")
     object Favorites : Screen("favorites")
     object Profile : Screen("profile")
+    object Welcome : Screen("welcome")
 
     // Other Routes
     object Login : Screen("login")

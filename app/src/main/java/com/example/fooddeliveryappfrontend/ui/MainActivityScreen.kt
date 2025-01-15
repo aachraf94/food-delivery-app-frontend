@@ -40,6 +40,7 @@ import com.example.fooddeliveryappfrontend.ui.screens.cart.CartScreen
 import com.example.fooddeliveryappfrontend.ui.screens.favorites.FavoritesScreen
 import com.example.fooddeliveryappfrontend.ui.screens.profile.ResetPasswordScreen
 import com.example.fooddeliveryappfrontend.ui.screens.restaurant.MenuScreen
+import com.example.fooddeliveryappfrontend.ui.screens.welcome.WelcomeScreen
 import com.example.fooddeliveryappfrontend.viewModels.CartViewModel
 import com.example.fooddeliveryappfrontend.viewModels.FavoritesViewModel
 import com.example.fooddeliveryappfrontend.viewModels.OrderViewModel
@@ -81,7 +82,7 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
         favoritesViewModel.init(context)
         if (loginViewModel.isLoggedIn()) {
             navController.navigate(Screen.Home.route) {
-                popUpTo(Screen.Login.route) { inclusive = true }
+                popUpTo(Screen.Welcome.route) { inclusive = true }
             }
         }
     }
@@ -96,9 +97,13 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
     ) { paddingValues ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Login.route,
+            startDestination = Screen.Welcome.route,
             modifier = Modifier.padding(paddingValues)
         ) {
+
+            composable(Screen.Welcome.route) {
+                WelcomeScreen(navController = navController)
+            }
             // Auth flows
             composable(Screen.Login.route) {
                 LoginScreen(navController = navController, viewModel = loginViewModel)
@@ -106,11 +111,7 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
             composable(Screen.Register.route) {
                 RegisterScreen(navController = navController, viewModel = registerViewModel )
             }
-            /*composable(Screen.ForgotPassword.route) {
-                ForgotPasswordScreen(navController = navController)
-            }*/
 
-            // Main flows (with bottom navigation)
             composable(Screen.Home.route) {
                 HomeScreen(navController = navController, viewModel = restaurantViewModel, context = context, favoritesViewModel = favoritesViewModel, loginViewModel = loginViewModel)
             }
@@ -153,8 +154,13 @@ fun MainActivityScreen( navController: NavHostController, context: Context, cart
                 OrderConfirmationScreen(navController = navController)
             }*/
 
+            /*composable(Screen.ForgotPassword.route) {
+              ForgotPasswordScreen(navController = navController)
+          }*/
 
-    }
+
+
+        }
 }
 
 

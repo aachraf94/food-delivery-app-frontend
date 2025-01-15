@@ -1,7 +1,6 @@
 package com.example.fooddeliveryappfrontend.ui.screens.welcome
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -16,58 +15,61 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.fooddeliveryappfrontend.R
+import com.example.fooddeliveryappfrontend.ui.navigation.Screen
 
-//@Composable
-//fun WelcomeScreen(navController: NavController) {
-//    Box(
-//        modifier = Modifier
-//            .fillMaxSize()
-//    ) {
-//        // Background image
-//        Image(
-//            painter = painterResource(id = R.drawable.backgound), // Replace with your background image name
-//            contentDescription = null,
-//            modifier = Modifier.fillMaxSize(),
-//            contentScale = ContentScale.Crop
-//        )
-//
-//        // Foreground content
-//        Column(
-//            modifier = Modifier
-//                .fillMaxSize()
-//                .padding(16.dp),
-//            horizontalAlignment = Alignment.CenterHorizontally,
-//            verticalArrangement = Arrangement.Center
-//        ) {
-//            Spacer(modifier = Modifier.weight(1f))
-//
-//            // App Title or Text
-//            Text(
-//                text = "Food for Everyone",
-//                fontSize = 36.sp,
-//                fontWeight = FontWeight.Bold,
-//                color = Color(0xFFFFC107) // Use the color matching your design
-//            )
-//
-//            Spacer(modifier = Modifier.weight(1f))
-//
-//            // Get Started Button
-//            Button(
-//                onClick = {
-//                    // Navigate to the next screen
-//                    navController.navigate("home") // Replace "home" with your target route
-//                },
-//                modifier = Modifier
-//                    .fillMaxWidth(0.8f)
-//                    .height(48.dp),
-//                shape = RoundedCornerShape(24.dp)
-//            ) {
-//                Text(
-//                    text = "Get Started",
-//                    fontSize = 18.sp,
-//                    fontWeight = FontWeight.Bold
-//                )
-//            }
-//        }
-//    }
-//}
+
+@Composable
+fun WelcomeScreen(navController: NavController) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        // Background image
+        Image(
+            painter = painterResource(id = R.drawable.background), // Replace with your background image name
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+
+        // Foreground content
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Spacer(modifier = Modifier.weight(1f))
+
+            // App Title or Text
+            Text(
+                text = "Food for Everyone",
+                fontSize = 36.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFFFFC107) // Use the color matching your design
+            )
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            // Get Started Button
+            Button(
+                onClick = {
+                    // Navigate to the next screen
+                    navController.navigate(Screen.Login.route) // Replace "home" with your target route
+                },
+                modifier = Modifier
+                    .fillMaxWidth(0.8f)
+                    .height(48.dp),
+                shape = RoundedCornerShape(24.dp)
+            ) {
+                Text(
+                    text = "Get Started",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}

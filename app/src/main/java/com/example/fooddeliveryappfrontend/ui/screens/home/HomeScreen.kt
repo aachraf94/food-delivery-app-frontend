@@ -2,6 +2,7 @@ package com.example.fooddeliveryappfrontend.ui.screens.home
 
 
 import android.content.Context
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -19,7 +20,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.fooddeliveryappfrontend.R
 import com.example.fooddeliveryappfrontend.ui.navigation.Screen
 import kotlinx.coroutines.launch
 import com.example.fooddeliveryappfrontend.model.Cuisine
@@ -162,10 +165,26 @@ fun HomeScreen(
             }
         }
     ) {
+        //home screen body
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { },
+                    title = {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(56.dp), // Match the default TopAppBar height
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.logo), // Replace with your PNG resource
+                                contentDescription = "App Logo",
+                                modifier = Modifier
+                                    .fillMaxWidth(), // Fill the entire width
+                                contentScale = ContentScale.FillWidth // Scale the image to fill the width
+                            )
+                        }
+                    },
                     navigationIcon = {
                         IconButton(onClick = {
                             scope.launch { drawerState.open() }

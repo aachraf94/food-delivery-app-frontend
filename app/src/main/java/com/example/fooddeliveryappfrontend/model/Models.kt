@@ -64,6 +64,7 @@ data class Restaurant(
     val rating: Float,
     val reviewCount: Int,
     val menuItems: List<Category> = emptyList(),
+    val reviews: List<Review> , // Add this field
     val _count: ReviewCount
 )
 

@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Divider
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
@@ -115,6 +116,26 @@ fun MenuScreen(
 
                         items(selectedRestaurant!!.menuItems) { category ->
                             CategorySection(category = category, viewModel = cartViewModel, restaurant = selectedRestaurant!!)
+                        }
+
+                        item {
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                            Spacer(modifier = Modifier.height(16.dp))
+                        }
+
+                        // Add the reviews section using the reviews from the selected restaurant
+                        item {
+                            selectedRestaurant?.reviews?.let { reviews ->
+                                ReviewsSection(reviews = reviews)
+                            } ?: run {
+                                Text(
+                                    text = "No reviews available",
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = Color.Gray,
+                                    modifier = Modifier.padding(16.dp)
+                                )
+                            }
                         }
                     }
                 }

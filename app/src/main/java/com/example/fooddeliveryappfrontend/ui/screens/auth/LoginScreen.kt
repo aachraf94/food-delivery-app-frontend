@@ -17,7 +17,10 @@ import com.example.fooddeliveryappfrontend.ui.navigation.Screen
 import com.example.fooddeliveryappfrontend.ui.theme.CustomYellow
 import com.example.fooddeliveryappfrontend.viewModels.LoginViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.bumptech.glide.load.engine.Resource
+import com.example.fooddeliveryappfrontend.ui.screens.profile.ChangePasswordButton
 import kotlinx.coroutines.launch
+
 
 @Composable
 fun LoginScreen(
@@ -32,11 +35,34 @@ fun LoginScreen(
     val scaffoldState = rememberScaffoldState()
     val coroutineScope = rememberCoroutineScope()
 
+    var showForgotPasswordDialog by remember { mutableStateOf(false) }
+
     LaunchedEffect(Unit) {
-        Log.d("LoginScreen", "Screen Composed")
-       // Clear any existing token when login screen is shown
-       //viewModel.clearToken()
+
    }
+
+    if (showForgotPasswordDialog) {
+        ForgotPasswordDialog(
+            email = email,
+            onConfirm = {
+                coroutineScope.launch {
+                    isLoading = true
+                    errorMessage = null
+
+                    val success = viewModel.requestPasswordReset(email)
+                    if (success) {
+                        // Show success message
+                        errorMessage = "If an account exists with this email, a new password will be sent."
+                        showForgotPasswordDialog = false
+                    } else {
+                        errorMessage = "Failed to request password reset. Please try again."
+                    }
+                    isLoading = false
+                }
+            },
+            onDismiss = { showForgotPasswordDialog = false }
+        )
+    }
 
 
     Column(
@@ -153,6 +179,17 @@ fun LoginScreen(
                 Text("Sign Up")
             }
         }
+
+        ChangePasswordButton(
+            text = "Forgot Password?",
+            onClick = {
+                if (email.isBlank()) {
+                    errorMessage = "Please enter your email address"
+                } else {
+                    showForgotPasswordDialog = true
+                }
+            }
+        )
 
         // Google Sign In Button
         OutlinedButton(

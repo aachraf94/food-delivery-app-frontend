@@ -4,12 +4,16 @@ import android.content.ContentValues.TAG
 import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
+import com.bumptech.glide.load.engine.Resource
+import com.example.fooddeliveryappfrontend.data.api.ForgotPasswordRequest
 import com.example.fooddeliveryappfrontend.data.api.LoginRequest
 import com.example.fooddeliveryappfrontend.data.api.ServiceProvider
 import com.example.fooddeliveryappfrontend.data.api.ServiceProvider.authService
 import com.example.fooddeliveryappfrontend.data.local.PreferencesHelper
 import com.example.fooddeliveryappfrontend.data.local.PreferencesManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 
 class LoginViewModel : ViewModel() {
@@ -19,6 +23,8 @@ class LoginViewModel : ViewModel() {
 
     private val authService = ServiceProvider.authService
     private var preferencesHelper: PreferencesHelper? = null
+
+
 
     fun init(context: Context) {
         preferencesHelper = PreferencesManager.getInstance(context)
@@ -91,5 +97,15 @@ class LoginViewModel : ViewModel() {
     fun clearToken() {
         preferencesHelper?.clearToken()
         Log.d(TAG, "Token cleared")
+    }
+
+    suspend fun requestPasswordReset(email: String): Boolean {
+        return try {
+            val response = authService.forgotPassword(ForgotPasswordRequest(email))
+            response.isSuccessful && response.body()?.success == true
+        } catch (e: Exception) {
+            Log.e("LoginViewModel", "Password reset error", e)
+            false
+        }
     }
 }

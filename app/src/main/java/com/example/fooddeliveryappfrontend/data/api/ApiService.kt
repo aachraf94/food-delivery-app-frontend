@@ -96,6 +96,19 @@ data class BaseResponse(
     val message: String
 )
 
+data class GoogleAuthRequest(
+    val idToken: String
+)
+data class ForgotPasswordRequest(
+    val email: String
+)
+
+//data class GoogleAuthResponse(
+//    val success: Boolean,
+//    val message: String,
+//    val data: AuthData?
+//)
+
 interface AuthService {
     @POST("users/login")
     @Headers("Content-Type: application/json")
@@ -119,6 +132,9 @@ interface AuthService {
         @Header("Authorization") token: String,
         @Body passwordData: ChangePasswordRequest
     ): Response<BaseResponse>
+
+    @POST("users/forgot-password")
+    suspend fun forgotPassword(@Body request: ForgotPasswordRequest): Response<BaseResponse>
 
 }
 

@@ -146,10 +146,14 @@ class RestaurantViewModel() : ViewModel() {
     private val _selectedRestaurant = MutableStateFlow<Restaurant?>(null)
     val selectedRestaurant: StateFlow<Restaurant?> = _selectedRestaurant.asStateFlow()
 
-    // Simplified selectRestaurant function
+
     fun selectRestaurant(restaurantId: Int) {
         viewModelScope.launch {
             _selectedRestaurant.value = _restaurants.value.find { it.id == restaurantId }
+            Log.d("RestaurantViewModel", "Selected restaurant: ${_selectedRestaurant.value?.name}")
+            Log.d("RestaurantViewModel", "Reviews count: ${_selectedRestaurant.value?.reviews?.size}")
+            Log.d("RestaurantViewModel", "Reviews data structure: ${_selectedRestaurant.value?.reviews?.toString()}")
+            Log.d("RestaurantViewModel", "First review if exists: ${_selectedRestaurant.value?.reviews?.firstOrNull()}")
             if (_selectedRestaurant.value == null) {
                 _error.value = "Restaurant not found"
             }
